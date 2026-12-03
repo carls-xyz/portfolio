@@ -27,6 +27,24 @@ export type Projet = {
 
 export const projets: Projet[] = [
   {
+    slug: "clark",
+    title: "Clark",
+    tagline: "Un assistant personnel avec mémoire et validations",
+    description:
+      "Clark tourne sur mon Mac et se pilote depuis une interface web locale ou Telegram. Il confie les recherches, la rédaction et les tâches de code à des agents spécialisés, conserve les souvenirs que je confirme et me demande de valider les actions qui sortent de la machine.",
+    annee: "2026",
+    contexte: "Projet personnel",
+    stack: ["TypeScript", "Node.js", "SQLite", "Telegram"],
+    points: [
+      "Coordination d'agents spécialisés et suivi des tâches",
+      "Mémoire locale avec recherche sémantique et synchronisation Obsidian",
+      "Validation explicite des envois et des commandes système",
+    ],
+    repoUrl: "https://github.com/carls-xyz/clark",
+    imageUrl: "/projets/clark.svg",
+    aLaUne: true,
+  },
+  {
     slug: "rag-doc-assistant",
     title: "RAG Doc Assistant",
     tagline: "Poser des questions à une documentation en langage naturel",
@@ -178,6 +196,40 @@ export const projets: Projet[] = [
     ],
     repoUrl: "https://github.com/carls-xyz/emotions-project",
     imageUrl: "/projets/emotions.svg",
+  },
+  {
+    slug: "dogapi",
+    title: "DogAPI",
+    tagline: "Une API REST pour explorer les données canines",
+    description:
+      "Cette API importe les races, les groupes, les anecdotes et les traits de tempérament de Dog API dans une base SQLite. La documentation Swagger permet d'explorer et de tester les routes.",
+    annee: "2026",
+    contexte: "Projet personnel",
+    stack: ["Symfony", "API Platform", "Doctrine", "SQLite"],
+    points: [
+      "Import des données depuis une API externe via une commande Symfony",
+      "Persistance locale des données avec Doctrine et SQLite",
+      "Documentation interactive des routes avec Swagger",
+    ],
+    repoUrl: "https://github.com/carls-xyz/DogAPI",
+    imageUrl: "/projets/dogapi.svg",
+  },
+  {
+    slug: "garagedock",
+    title: "GarageDock",
+    tagline: "Des rendez-vous de garage avec Docker Compose",
+    description:
+      "Exercice d'initiation à Docker autour d'une application de prise de rendez-vous en ligne pour un garage. Docker Compose lance le serveur Node.js et la base PostgreSQL.",
+    annee: "2026",
+    contexte: "Projet de cours",
+    stack: ["Node.js", "PostgreSQL", "Docker Compose"],
+    points: [
+      "Interface web pour la prise de rendez-vous",
+      "API pour consulter et créer des réservations",
+      "Route de contrôle de l'état de la base PostgreSQL",
+    ],
+    repoUrl: "https://github.com/carls-xyz/garagedock",
+    imageUrl: "/projets/garagedock.svg",
   },
 ];
 

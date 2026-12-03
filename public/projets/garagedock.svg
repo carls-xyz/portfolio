@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img" aria-label="GarageDock">
+  <rect width="600" height="340" fill="#0f0f10" />
+  <g fill="none" stroke="#61a7d5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 232V121l174-61 174 61v111 M108 246h384" opacity=".45" />
+    <rect x="213" y="126" width="174" height="102" rx="12" />
+    <path d="M213 155h174 M250 115v24 M350 115v24 M246 179h23m20 0h23m20 0h23m-109 23h23m20 0h23" />
+  </g>
+</svg>

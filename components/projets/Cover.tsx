@@ -258,6 +258,40 @@ function Dessin({ slug }: { slug: string }) {
         </>
       )
 
+    case 'clark':
+      return (
+        <g fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M220 125 150 82H100 M380 125 450 82H500 M220 215 150 258H100 M380 215 450 258H500" opacity=".45" />
+          <rect x="220" y="106" width="160" height="128" rx="22" />
+          <path d="m272 170 20 20 42-46" />
+          <circle cx="92" cy="82" r="13" />
+          <circle cx="508" cy="82" r="13" />
+          <circle cx="92" cy="258" r="13" />
+          <circle cx="508" cy="258" r="13" />
+        </g>
+      )
+
+    case 'dogapi':
+      return (
+        <g fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M148 222h304 M164 244h272" opacity=".45" />
+          <path d="M259 192c-15-19 4-42 21-55 12-10 28-10 40 0 17 13 36 36 21 55-10 12-27 4-41 4s-31 8-41-4Z" />
+          <ellipse cx="249" cy="133" rx="12" ry="17" />
+          <ellipse cx="278" cy="105" rx="12" ry="17" />
+          <ellipse cx="322" cy="105" rx="12" ry="17" />
+          <ellipse cx="351" cy="133" rx="12" ry="17" />
+        </g>
+      )
+
+    case 'garagedock':
+      return (
+        <g fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M126 232V121l174-61 174 61v111 M108 246h384" opacity=".45" />
+          <rect x="213" y="126" width="174" height="102" rx="12" />
+          <path d="M213 155h174 M250 115v24 M350 115v24 M246 179h23m20 0h23m20 0h23m-109 23h23m20 0h23" />
+        </g>
+      )
+
     default:
       return null
   }

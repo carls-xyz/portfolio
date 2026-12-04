@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { useVerre } from '@/components/layout/verre'
 import { CLE_DOSSIER, projets, type Contexte } from '@/data/projets'
+import { AUCUN, cleOuverte, compteProjets } from '@/lib/dossiers'
 import Cover from './Cover'
 import ProjetsCard from './ProjetsCard'
 import pageStyles from '@/app/projets/projets.module.css'
@@ -26,10 +27,12 @@ const DOSSIERS: { contexte: Contexte; cle: string; titre: string; section: strin
   ] as const
 ).map(d => ({ ...d, cle: CLE_DOSSIER[d.contexte] }))
 
-/* In the URL when the visitor closed every folder */
-const AUCUN = 'aucun'
+const CLES = DOSSIERS.map(d => d.cle)
 
-/* The open folder, read from the URL; without one (and on the server), the first folder */
+/*
+ * The open folder, read from the URL (see cleOuverte); on the server, the first
+ * folder. AUCUN stands for "all closed", so the snapshot is always a string.
+ */
 function abonner(rappel: () => void) {
   window.addEventListener('popstate', rappel)
   window.addEventListener('dossier', rappel)
@@ -38,8 +41,8 @@ function abonner(rappel: () => void) {
     window.removeEventListener('dossier', rappel)
   }
 }
-const lireDossier = () => new URLSearchParams(window.location.search).get('dossier') ?? DOSSIERS[0].cle
-const surServeur = () => DOSSIERS[0].cle
+const lireDossier = () => cleOuverte(new URLSearchParams(window.location.search).get('dossier'), CLES) ?? AUCUN
+const surServeur = () => CLES[0]
 
 function choisir(cle: string | null) {
   const url = new URL(window.location.href)
@@ -61,6 +64,16 @@ export default function Dossiers() {
   // Transitions désactivées jusqu'après l'hydratation : la synchro URL initiale ne s'anime pas.
   const [pret, setPret] = useState(false)
   useEffect(() => { setPret(true) }, [])
+  /*
+   * A Next.js link to /projets while already on /projets?dossier=… (the nav's
+   * "Projets", the palette) re-renders this component before the router writes
+   * the new URL, and fires neither popstate nor 'dossier': the old folder stayed
+   * open under a URL that names another. After each commit the URL is final, so
+   * re-read it then and resync when it disagrees.
+   */
+  useEffect(() => {
+    if (lireDossier() !== cle) window.dispatchEvent(new Event('dossier'))
+  })
 
   return (
     <>
@@ -75,7 +88,7 @@ export default function Dossiers() {
               className={styles.dossier}
               aria-pressed={ici}
               aria-controls="projets-du-dossier"
-              aria-label={`${d.section}, ${liste.length} projets`}
+              aria-label={`${d.section}, ${compteProjets(liste.length)}`}
               onClick={() => choisir(ici ? null : d.cle)}
             >
               <span className={styles.dos} aria-hidden="true" />
@@ -93,7 +106,7 @@ export default function Dossiers() {
               </span>
               <Face>
                 <span className={styles.titre}>{d.titre}</span>
-                <span className={styles.compte}>{liste.length} projets</span>
+                <span className={styles.compte}>{compteProjets(liste.length)}</span>
               </Face>
             </button>
           )

@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { useVerre } from '@/components/layout/verre'
 import { CLE_DOSSIER, projets, type Contexte } from '@/data/projets'
 import { AUCUN, cleOuverte, compteProjets } from '@/lib/dossiers'
@@ -13,8 +14,7 @@ import styles from './Dossiers.module.css'
  * The projects page as three glass folders, one per context. Each folder shows
  * its projects' covers peeking out; on hover they fan. A click opens a folder
  * (the covers lift out) and lists its projects below; a second click closes it.
- * The first folder is open on arrival, so the page never starts empty. The
- * choice is kept in the URL (?dossier=equipe, or ?dossier=aucun when all are
+ * All folders start closed unless the URL names one. The choice is kept in the URL (?dossier=equipe, or ?dossier=aucun when all are
  * closed), so coming back from a project restores it.
  */
 
@@ -29,51 +29,32 @@ const DOSSIERS: { contexte: Contexte; cle: string; titre: string; section: strin
 
 const CLES = DOSSIERS.map(d => d.cle)
 
-/*
- * The open folder, read from the URL (see cleOuverte); on the server, the first
- * folder. AUCUN stands for "all closed", so the snapshot is always a string.
- */
-function abonner(rappel: () => void) {
-  window.addEventListener('popstate', rappel)
-  window.addEventListener('dossier', rappel)
-  return () => {
-    window.removeEventListener('popstate', rappel)
-    window.removeEventListener('dossier', rappel)
-  }
-}
-const lireDossier = () => cleOuverte(new URLSearchParams(window.location.search).get('dossier'), CLES) ?? AUCUN
-const surServeur = () => CLES[0]
-
-function choisir(cle: string | null) {
-  const url = new URL(window.location.href)
-  url.searchParams.set('dossier', cle ?? AUCUN)
-  window.history.replaceState(null, '', url)
-  window.dispatchEvent(new Event('dossier'))
-  // On phones the folders are stacked and the projects open below them: bring the list into view
-  if (cle && window.matchMedia('(max-width: 600px)').matches) {
-    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    requestAnimationFrame(() =>
-      document.getElementById('projets-du-dossier')?.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }),
-    )
-  }
-}
-
 export default function Dossiers() {
-  const cle = useSyncExternalStore(abonner, lireDossier, surServeur)
+  const parametres = useSearchParams()
+  const cle = cleOuverte(parametres.get('dossier'), CLES)
   const ouvert = DOSSIERS.find(d => d.cle === cle)
-  // Transitions désactivées jusqu'après l'hydratation : la synchro URL initiale ne s'anime pas.
+  const defilerVers = useRef<string | null>(null)
+  // Les transitions démarrent après l’hydratation.
   const [pret, setPret] = useState(false)
   useEffect(() => { setPret(true) }, [])
-  /*
-   * A Next.js link to /projets while already on /projets?dossier=… (the nav's
-   * "Projets", the palette) re-renders this component before the router writes
-   * the new URL, and fires neither popstate nor 'dossier': the old folder stayed
-   * open under a URL that names another. After each commit the URL is final, so
-   * re-read it then and resync when it disagrees.
-   */
+
   useEffect(() => {
-    if (lireDossier() !== cle) window.dispatchEvent(new Event('dossier'))
-  })
+    if (!cle || defilerVers.current !== cle) return
+    defilerVers.current = null
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('projets-du-dossier')?.scrollIntoView({
+      behavior: calme ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }, [cle])
+
+  function choisir(suivant: string | null) {
+    // Sur mobile, la liste se trouve sous les dossiers empilés.
+    defilerVers.current = window.matchMedia('(max-width: 600px)').matches ? suivant : null
+    const url = new URL(window.location.href)
+    url.searchParams.set('dossier', suivant ?? AUCUN)
+    window.history.replaceState(null, '', url)
+  }
 
   return (
     <>

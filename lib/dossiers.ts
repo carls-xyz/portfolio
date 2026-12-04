@@ -8,13 +8,12 @@ export const AUCUN = 'aucun'
 
 /**
  * The open folder, from the `dossier` parameter of the URL.
- * Without one, or with a key that names no folder (an old or mistyped link),
- * the first folder opens, so the page never comes up empty; `aucun` closes them all.
+ * Only a known key opens a folder.
  */
 export function cleOuverte(parametre: string | null, cles: readonly string[]): string | null {
   if (parametre === AUCUN) return null
   if (parametre !== null && cles.includes(parametre)) return parametre
-  return cles[0] ?? null
+  return null
 }
 
 /** "1 projet", "3 projets" */

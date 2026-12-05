@@ -26,6 +26,12 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
   const glisse = useRef<{ x: number; depart: number; bouge: boolean } | null>(null)
   const [bulle, setBulle] = useState<Bulle | null>(null)
   const [tire, setTire] = useState(false)
+  // Ce qui dépasse de chaque côté : un fondu y signale qu'on peut faire glisser, au lieu d'une coupe nette
+  const [bords, setBords] = useState({ gauche: false, droite: false })
+  const mesurer = () => {
+    const d = defile.current
+    if (d) setBords({ gauche: d.scrollLeft > 1, droite: d.scrollLeft < d.scrollWidth - d.clientWidth - 1 })
+  }
 
   // Les semaines comme sur GitHub : elles commencent le dimanche
   const decalage = new Date(`${jours[0].date}T00:00:00Z`).getUTCDay()
@@ -39,6 +45,9 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
   useLayoutEffect(() => {
     const d = defile.current
     if (d) d.scrollLeft = d.scrollWidth
+    mesurer()
+    window.addEventListener('resize', mesurer)
+    return () => window.removeEventListener('resize', mesurer)
   }, [])
 
   const montrer = (cible: EventTarget | null) => {
@@ -86,13 +95,18 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
         ref={defile}
         className={styles.defile}
         data-tire={tire ? '' : undefined}
+        data-gauche={bords.gauche ? '' : undefined}
+        data-droite={bords.droite ? '' : undefined}
         onPointerDown={appui}
         onPointerMove={deplace}
         onPointerUp={relache}
         onPointerCancel={relache}
         // Toucher un jour (sans glisser) l'affiche
         onClick={e => montrer(e.target)}
-        onScroll={() => setBulle(null)}
+        onScroll={() => {
+          setBulle(null)
+          mesurer()
+        }}
       >
         <div className={styles.calendrier} style={{ '--colonnes': colonnes } as CSSProperties}>
           <div className={styles.mois} aria-hidden="true">

@@ -17,6 +17,18 @@
   display: none;
 }
 
+.defile[data-gauche] {
+  mask-image: linear-gradient(to right, transparent, #000 28px);
+}
+
+.defile[data-droite] {
+  mask-image: linear-gradient(to left, transparent, #000 28px);
+}
+
+.defile[data-gauche][data-droite] {
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
 .defile[data-tire] {
   cursor: grabbing;
 }

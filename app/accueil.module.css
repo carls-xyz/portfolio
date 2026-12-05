@@ -40,7 +40,17 @@
 
 .actions {
   display: flex;
+  align-items: center;
   gap: 8px;
+}
+
+/* Sur grand écran, les deux actions suivent l'échelle du titre */
+@media (min-width: 900px) {
+  .actions :global(.pilule) {
+    padding: 9px 18px;
+    border-radius: 18px;
+    font-size: 14px;
+  }
 }
 
 .coin {

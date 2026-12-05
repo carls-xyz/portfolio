@@ -107,3 +107,37 @@
   border-bottom: 1px solid var(--line);
   transform: translate(calc(-50% + var(--fleche, 0px)), -4px) rotate(45deg);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .jours li {
+    transition: transform 0.15s ease;
+  }
+
+  .jours li:hover {
+    transform: scale(1.35);
+  }
+
+  .bulle {
+    animation: bulle 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  /* À l'arrivée, les cases se remplissent de la plus ancienne semaine à la plus récente */
+  .jours li {
+    animation: case 0.4s ease-out both;
+    animation-delay: calc(var(--x, 0) * 600ms);
+  }
+}
+
+@keyframes bulle {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 2px)) scale(0.9);
+  }
+}
+
+@keyframes case {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

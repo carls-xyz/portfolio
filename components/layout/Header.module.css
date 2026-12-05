@@ -21,42 +21,90 @@
   text-decoration: none;
 }
 
-.liens {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-}
-
-.etroit {
-  display: none;
-}
-
-.plus {
+.zone {
   position: relative;
 }
 
-.plus summary {
-  list-style: none;
+.bouton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--chip);
+  color: rgb(var(--ink));
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
-.plus summary::-webkit-details-marker {
+.bouton:hover {
+  background: var(--chip-hover);
+}
+
+.plus {
+  transition: transform 0.2s ease;
+}
+
+.bouton[aria-expanded='true'] .plus {
+  transform: rotate(45deg);
+}
+
+.carte {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  width: 260px;
+  padding: 14px 8px;
+  border-radius: 24px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+}
+
+.carte[hidden] {
   display: none;
 }
 
-.menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
+.carte ul {
+  list-style: none;
+}
+
+.entree {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  padding: 6px;
-  border-radius: 18px;
-  background: var(--page);
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.08);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: var(--interlettrage);
+  color: rgb(var(--ink));
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.entree:hover {
+  background: var(--chip);
+}
+
+.entree[aria-current='page'] {
+  background: var(--chip);
+}
+
+.entree [data-icone] {
+  color: rgba(var(--ink), 0.5);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plus {
+    transition: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -64,11 +112,11 @@
     padding: 12px 20px;
   }
 
-  .large {
-    display: none;
-  }
-
-  .etroit {
-    display: block;
+  .carte {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    top: 64px;
+    width: auto;
   }
 }

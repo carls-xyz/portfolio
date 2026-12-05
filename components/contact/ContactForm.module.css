@@ -22,7 +22,7 @@
 
 .label {
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .formGroup:focus-within .label {
@@ -45,7 +45,7 @@
 
 .input::placeholder,
 .textarea::placeholder {
-  color: rgba(var(--ink), 0.4);
+  color: rgba(var(--ink), var(--a-tertiaire));
 }
 
 .input:hover,

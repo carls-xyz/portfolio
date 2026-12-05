@@ -21,12 +21,12 @@
 
 .description {
   margin-top: -10px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .ailleurs {
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .ailleurs a {

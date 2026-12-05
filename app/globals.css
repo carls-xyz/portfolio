@@ -26,6 +26,9 @@
   --gris-bleu: 60, 64, 72;
   --focus: var(--accent);
   --metal-face: #f4f4f5;
+  /* Textes secondaires et tertiaires : plus forts en sombre, où le gris se perd sur le noir */
+  --a-secondaire: 0.5;
+  --a-tertiaire: 0.38;
   --a-faible: 0.5;
   --a-moyen: 0.55;
   --a-lien: 1;
@@ -47,6 +50,10 @@
   --accent-sombre: 127, 176, 255;
   --gris-bleu: 200, 204, 212;
   --metal-face: #161618;
+  --a-secondaire: 0.7;
+  --a-tertiaire: 0.55;
+  --a-faible: 0.7;
+  --a-moyen: 0.7;
 }
 
 * {
@@ -118,7 +125,7 @@ a {
 }
 
 .secondaire {
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 :focus-visible {

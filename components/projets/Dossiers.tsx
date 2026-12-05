@@ -39,6 +39,7 @@ export default function Dossiers() {
   useEffect(() => { setPret(true) }, [])
 
   useEffect(() => {
+    window.dispatchEvent(new Event('dossier'))
     if (!cle || defilerVers.current !== cle) return
     defilerVers.current = null
     const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -58,7 +59,15 @@ export default function Dossiers() {
 
   return (
     <>
-      <div className={styles.dossiers} data-pret={pret || undefined} role="group" aria-label="Dossiers de projets">
+      <div
+        className={styles.dossiers}
+        data-pret={pret || undefined}
+        role="group"
+        aria-label="Dossiers de projets"
+        onTransitionEnd={event => {
+          if (event.propertyName === 'transform') window.dispatchEvent(new Event('dossier'))
+        }}
+      >
         {DOSSIERS.map(d => {
           const liste = projets.filter(p => p.contexte === d.contexte)
           const ici = ouvert === d

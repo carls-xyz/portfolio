@@ -3,10 +3,10 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ViewTransition } from 'react'
 import CoverEnBoucle from '@/components/projets/CoverEnBoucle'
-import Macbook from '@/components/projets/Macbook'
 import DiffCode from '@/components/projets/DiffCode'
 import Schema from '@/components/projets/Schema'
 import { diffs } from '@/data/diffs'
+import Orbe, { type Teinte } from '@/components/da/Orbe'
 import styles from './projets.module.css'
 
 type Props = {
@@ -62,16 +62,20 @@ export default async function ProjetPage({ params }: Props) {
               {projet.contexte}
             </span>
             <span className={styles.annee}>{projet.annee}</span>
+            <span className={styles.annee}>{projet.stack.slice(0, 4).join(', ')}</span>
           </div>
-          <h1 className={styles.title}>{projet.title}</h1>
+          <h1 className={styles.title}>
+            <Orbe teinte={CLE_DOSSIER[projet.contexte] as Teinte} taille={22} />
+            {projet.title}
+          </h1>
           <p className={styles.tagline}>{projet.tagline}</p>
         </header>
 
-        <Macbook>
+        <div className={styles.visuel}>
           <ViewTransition name={`cover-${projet.slug}`}>
             <CoverEnBoucle slug={projet.slug} className={styles.image} entree={1100} />
           </ViewTransition>
-        </Macbook>
+        </div>
 
         <p className={styles.description}>{projet.description}</p>
 

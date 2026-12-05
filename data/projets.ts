@@ -43,18 +43,19 @@ export const projets: Projet[] = [
   {
     slug: "clark",
     title: "Clark",
-    tagline: "Un agent personnel qui anticipe, mais ne décide jamais seul",
+    tagline: "Un assistant personnel avec mémoire et validations",
     description:
       "Clark est mon agent personnel : un assistant IA qui tourne sur mon Mac, suit mes mails, mon agenda, mes projets de code et mes notes, et me propose ce qu'il y a à faire. Je l'ai construit pour lui déléguer les petites tâches du quotidien sans jamais lui laisser le dernier mot.",
     annee: "2026",
     contexte: "Projet personnel",
-    stack: ["TypeScript", "Node.js", "Claude Agent SDK", "MCP", "SQLite", "Obsidian"],
+    stack: ["TypeScript", "Node.js", "Claude Agent SDK", "MCP", "SQLite", "Obsidian", "Telegram"],
     points: [
-      "Un orchestrateur qui reçoit toutes les demandes et les confie à cinq agents spécialisés",
+      "Un orchestrateur qui reçoit toutes les demandes et les confie à cinq agents spécialisés avec suivi des tâches",
       "Une mémoire longue validée : chaque souvenir est proposé avec sa source, puis confirmé ou corrigé",
-      "Journal, veille et mémoire écrits en notes liées dans un coffre Obsidian",
+      "Recherche sémantique dans la mémoire, avec journal, veille et souvenirs en notes liées dans Obsidian",
       "Tout envoi ou commande hors du bac à sable attend une validation, depuis le web, Telegram ou iMessage",
     ],
+    repoUrl: "https://github.com/carls-xyz/clark",
     imageUrl: "/projets/clark.svg",
     aLaUne: true,
     etudeDeCas: {
@@ -268,6 +269,40 @@ export const projets: Projet[] = [
     ],
     repoUrl: "https://github.com/carls-xyz/emotions-project",
     imageUrl: "/projets/emotions.svg",
+  },
+  {
+    slug: "dogapi",
+    title: "DogAPI",
+    tagline: "Une API REST pour explorer les données canines",
+    description:
+      "Cette API importe les races, les groupes, les anecdotes et les traits de tempérament de Dog API dans une base SQLite. La documentation Swagger permet d'explorer et de tester les routes.",
+    annee: "2026",
+    contexte: "Projet personnel",
+    stack: ["Symfony", "API Platform", "Doctrine", "SQLite"],
+    points: [
+      "Import des données depuis une API externe via une commande Symfony",
+      "Persistance locale des données avec Doctrine et SQLite",
+      "Documentation interactive des routes avec Swagger",
+    ],
+    repoUrl: "https://github.com/carls-xyz/DogAPI",
+    imageUrl: "/projets/dogapi.svg",
+  },
+  {
+    slug: "garagedock",
+    title: "GarageDock",
+    tagline: "Des rendez-vous de garage avec Docker Compose",
+    description:
+      "Exercice d'initiation à Docker autour d'une application de prise de rendez-vous en ligne pour un garage. Docker Compose lance le serveur Node.js et la base PostgreSQL.",
+    annee: "2026",
+    contexte: "Projet de cours",
+    stack: ["Node.js", "PostgreSQL", "Docker Compose"],
+    points: [
+      "Interface web pour la prise de rendez-vous",
+      "API pour consulter et créer des réservations",
+      "Route de contrôle de l'état de la base PostgreSQL",
+    ],
+    repoUrl: "https://github.com/carls-xyz/garagedock",
+    imageUrl: "/projets/garagedock.svg",
   },
 ];
 

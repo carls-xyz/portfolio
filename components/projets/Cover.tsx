@@ -316,6 +316,27 @@ function Dessin({ slug }: { slug: string }) {
         </>
       )
 
+    case 'dogapi':
+      return (
+        <g fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M148 222h304 M164 244h272" opacity=".45" />
+          <path d="M259 192c-15-19 4-42 21-55 12-10 28-10 40 0 17 13 36 36 21 55-10 12-27 4-41 4s-31 8-41-4Z" />
+          <ellipse cx="249" cy="133" rx="12" ry="17" />
+          <ellipse cx="278" cy="105" rx="12" ry="17" />
+          <ellipse cx="322" cy="105" rx="12" ry="17" />
+          <ellipse cx="351" cy="133" rx="12" ry="17" />
+        </g>
+      )
+
+    case 'garagedock':
+      return (
+        <g fill="none" stroke={BLUE} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M126 232V121l174-61 174 61v111 M108 246h384" opacity=".45" />
+          <rect x="213" y="126" width="174" height="102" rx="12" />
+          <path d="M213 155h174 M250 115v24 M350 115v24 M246 179h23m20 0h23m20 0h23m-109 23h23m20 0h23" />
+        </g>
+      )
+
     default:
       return null
   }

@@ -6,7 +6,7 @@ import { CLE_BESTIOLE, type IdBestiole } from './bestioles'
 /*
  * The visitor's creature: kept in localStorage and on <html data-bestiole>
  * (set before the first paint by the layout's script), which switches the
- * creature's shape and the colour of Clark's orb. Blue, the default, has no attribute.
+ * creature's shape. Blue, the default, has no attribute.
  */
 
 function abonner(rappel: () => void) {

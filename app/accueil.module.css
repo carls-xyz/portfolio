@@ -34,21 +34,6 @@
   gap: 8px;
 }
 
-.clark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding-top: 20px;
-  font-size: 13px;
-  color: rgba(var(--ink), 0.5);
-  text-decoration: none;
-}
-
-.clark:hover {
-  color: rgb(var(--ink));
-}
-
 .coin {
   position: absolute;
   bottom: 92px;

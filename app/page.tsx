@@ -39,10 +39,6 @@ export default async function Home() {
             <Link href="/projets" className="pilule">voir les projets</Link>
             <Link href="/contact" className="pilule" data-nue="">me contacter</Link>
           </div>
-          <Link href="/projets/clark" className={styles.clark}>
-            <Orbe teinte="clark" />
-            <span>parler à clark</span>
-          </Link>
           <ChoixBestiole />
         </div>
 

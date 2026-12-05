@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Orbe from '@/components/da/Orbe'
 import BestioleBalade from '@/components/da/BestioleBalade'
+import ChoixBestiole from '@/components/da/ChoixBestiole'
 import Horloge from '@/components/accueil/Horloge'
 import { libelleCiel } from '@/components/accueil/ciel'
 import { CLE_DOSSIER, projets } from '@/data/projets'
@@ -43,6 +44,7 @@ export default async function Home() {
             <Orbe teinte="clark" />
             <span>parler à clark</span>
           </Link>
+          <ChoixBestiole />
         </div>
 
         <p className={`${styles.coin} ${styles.coinGauche}`}>

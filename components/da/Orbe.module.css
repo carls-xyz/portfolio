@@ -1,9 +1,9 @@
-/* Les quatre arrêts de chaque teinte, du centre au bord */
+/* Les quatre arrêts de chaque teinte, du centre au bord. Par défaut (et pour Clark avec Bleu) : le bleu */
 .orbe {
-  --o1: rgb(214, 60, 240);
-  --o2: rgb(227, 81, 200);
-  --o3: rgb(240, 127, 150);
-  --o4: rgb(251, 180, 110);
+  --o1: rgb(60, 93, 240);
+  --o2: rgb(79, 124, 240);
+  --o3: rgb(95, 176, 242);
+  --o4: rgb(127, 224, 240);
   position: relative;
   display: inline-block;
   flex: none;
@@ -55,4 +55,26 @@
   --o2: rgb(255, 106, 120);
   --o3: rgb(255, 154, 138);
   --o4: rgb(255, 207, 158);
+}
+
+/* L'orbe de Clark suit la bestiole choisie sur l'accueil (data-bestiole sur <html>) */
+:global(:root[data-bestiole='mousse']) .orbe[data-teinte='clark'] {
+  --o1: rgb(18, 181, 160);
+  --o2: rgb(47, 195, 154);
+  --o3: rgb(123, 216, 138);
+  --o4: rgb(200, 236, 122);
+}
+
+:global(:root[data-bestiole='braise']) .orbe[data-teinte='clark'] {
+  --o1: rgb(240, 90, 40);
+  --o2: rgb(246, 124, 58);
+  --o3: rgb(250, 170, 90);
+  --o4: rgb(253, 214, 130);
+}
+
+:global(:root[data-bestiole='guimauve']) .orbe[data-teinte='clark'] {
+  --o1: rgb(214, 60, 240);
+  --o2: rgb(227, 81, 200);
+  --o3: rgb(240, 127, 150);
+  --o4: rgb(251, 180, 110);
 }

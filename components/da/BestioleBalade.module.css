@@ -2,7 +2,9 @@
 .piste {
   position: relative;
   display: block;
-  height: 48px;
+  /* --bestiole : la taille donnée par le hero (48 px par défaut) */
+  width: var(--bestiole, 48px);
+  height: var(--bestiole, 48px);
   margin: 0 auto;
 }
 
@@ -28,7 +30,7 @@
 }
 
 @keyframes saut {
-  40% { transform: translateY(-14px); }
+  40% { transform: translateY(calc(var(--bestiole, 48px) * -0.3)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,4 +41,10 @@
   .saute {
     animation: none;
   }
+}
+
+.bestiole svg {
+  display: block;
+  width: auto;
+  height: var(--bestiole, 48px);
 }

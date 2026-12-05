@@ -1,0 +1,109 @@
+.zone {
+  position: relative;
+  min-width: 0;
+}
+
+/* L'année glisse de côté ; pas de barre de défilement visible */
+.defile {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.defile::-webkit-scrollbar {
+  display: none;
+}
+
+.defile[data-tire] {
+  cursor: grabbing;
+}
+
+.calendrier {
+  --case: 11px;
+  --ecart: 3px;
+  display: grid;
+  gap: 6px;
+  width: max-content;
+}
+
+.mois,
+.jours {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), var(--case));
+  column-gap: var(--ecart);
+}
+
+.mois {
+  color: rgba(var(--ink), var(--a-moyen));
+  font-size: 11px;
+  line-height: 1;
+}
+
+.mois span {
+  white-space: nowrap;
+}
+
+.jours {
+  grid-template-rows: repeat(7, var(--case));
+  grid-auto-flow: column;
+  row-gap: var(--ecart);
+  list-style: none;
+}
+
+.jours li {
+  border-radius: 3px;
+  background: rgba(var(--ink), 0.06);
+}
+
+.jours li[data-niveau='1'] { background: rgba(var(--ink), 0.18); }
+.jours li[data-niveau='2'] { background: rgba(var(--ink), 0.34); }
+.jours li[data-niveau='3'] { background: rgba(var(--ink), 0.56); }
+.jours li[data-niveau='4'] { background: rgba(var(--ink), 0.85); }
+
+.jours li:hover,
+.jours li:focus-visible {
+  outline: 1px solid rgb(var(--ink));
+  outline-offset: 1px;
+}
+
+/* La bulle : au-dessus du jour, flèche vers lui */
+.bulle {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.bulle strong {
+  font-weight: 500;
+}
+
+.bulle span {
+  color: rgba(var(--ink), var(--a-moyen));
+}
+
+.bulle::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--surface-raised);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: translate(calc(-50% + var(--fleche, 0px)), -4px) rotate(45deg);
+}

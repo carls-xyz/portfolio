@@ -2,7 +2,7 @@
 .footer {
   padding: 48px 40px 32px;
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .footerText {

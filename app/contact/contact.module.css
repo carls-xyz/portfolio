@@ -1,70 +1,45 @@
 .container {
   min-height: 100vh;
-  padding: 120px 20px 80px;
-  background: var(--page);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 120px 20px 40px;
 }
 
 .content {
-  max-width: 650px;
   width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* Same pixel title, on the left edge, as "Mes projets" and "Tableau de bord" on the home page */
 .title {
-  margin-bottom: 12px;
-  color: rgb(var(--ink));
-  font-family: var(--font-section);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .description {
-  color: rgba(var(--ink), var(--a-moyen));
-  font-size: 1rem;
-  margin-bottom: 2rem;
-  line-height: 1.6;
+  margin-top: -10px;
+  color: rgba(var(--ink), 0.5);
 }
 
 .ailleurs {
-  margin-top: 24px;
-  color: rgba(var(--ink), var(--a-moyen));
-  font-size: 14px;
-  text-align: center;
+  font-size: 13px;
+  color: rgba(var(--ink), 0.5);
 }
 
 .ailleurs a {
-  /* 24px tall to tap */
-  display: inline-block;
-  padding-block: 4px;
-  color: rgba(var(--bleu-texte), var(--a-lien));
-  text-underline-offset: 3px;
-  transition: color 150ms ease-out;
+  text-decoration: none;
 }
 
 .ailleurs a:hover {
   color: rgb(var(--ink));
 }
 
-@keyframes entree {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@media (max-width: 700px) {
+  .container {
+    place-items: start center;
+    padding-top: 96px;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .title {
-    animation: entree 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .description {
-    animation: entree 420ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-}
-
-

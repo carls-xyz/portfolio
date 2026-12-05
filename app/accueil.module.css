@@ -1,0 +1,266 @@
+/* Premier écran : collant, il reste en place pendant que la feuille monte */
+.ecran {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  background: var(--page);
+  transform-origin: 50% 0;
+}
+
+.centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.nom {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.phrase {
+  max-width: 360px;
+  color: rgba(var(--ink), 0.5);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.clark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  font-size: 13px;
+  color: rgba(var(--ink), 0.5);
+  text-decoration: none;
+}
+
+.clark:hover {
+  color: rgb(var(--ink));
+}
+
+.coin {
+  position: absolute;
+  bottom: 92px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.coinGauche {
+  left: 40px;
+  color: rgba(var(--ink), 0.5);
+}
+
+.coinDroit {
+  right: 40px;
+}
+
+.indice {
+  position: absolute;
+  bottom: 94px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: rgba(var(--ink), 0.35);
+}
+
+/* La feuille des widgets : dans le flux normal, elle passe par-dessus le premier écran */
+.feuille {
+  position: relative;
+  z-index: 5;
+  /* Elle dépasse juste assez pour montrer sa poignée et son titre : on devine qu'il y a une suite */
+  margin-top: -64px;
+  min-height: 100vh;
+  background: var(--page);
+  border-radius: 28px 28px 0 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  box-shadow: 0 -8px 40px rgb(0 0 0 / 0.06);
+  padding: 44px 20px 40px;
+}
+
+.poignee {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: rgba(var(--ink), 0.15);
+}
+
+.interieur {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.entete {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.titre {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.carte {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--chip);
+}
+
+.large {
+  grid-column: 1 / -1;
+}
+
+.petit {
+  font-size: 13px;
+}
+
+.grand {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.temp {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.heures {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.heures li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.heures li span {
+  font-size: 13px;
+}
+
+.source {
+  text-decoration: none;
+}
+
+.ligne a {
+  text-decoration: none;
+}
+
+/* La grille des contributions : une colonne par semaine, du plus clair au plus foncé */
+.contributions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 9px);
+  grid-auto-columns: 9px;
+  gap: 3px;
+  list-style: none;
+  overflow: hidden;
+}
+
+.contributions li {
+  border-radius: 2.5px;
+  background: rgba(var(--ink), 0.06);
+}
+
+.contributions li[data-niveau='1'] { background: rgba(var(--ink), 0.18); }
+.contributions li[data-niveau='2'] { background: rgba(var(--ink), 0.34); }
+.contributions li[data-niveau='3'] { background: rgba(var(--ink), 0.56); }
+.contributions li[data-niveau='4'] { background: rgba(var(--ink), 0.85); }
+
+.projet {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.carte > a {
+  text-decoration: none;
+}
+
+/*
+ * L'effet : pendant que la feuille monte, le premier écran recule un peu et pâlit. Lié au défilement
+ * natif, coupé si le visiteur a demandé moins d'animations (la feuille monte quand même).
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ecran {
+      animation: recule linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+
+    .indice {
+      animation: disparait linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 20vh;
+    }
+  }
+}
+
+@keyframes recule {
+  to {
+    transform: scale(0.93);
+    opacity: 0.35;
+  }
+}
+
+@keyframes disparait {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .coin,
+  .indice {
+    display: none;
+  }
+
+  .grille {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feuille {
+    margin-top: -64px;
+  }
+}

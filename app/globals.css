@@ -189,3 +189,23 @@ a {
 :root[data-bestiole='guimauve'] [data-forme='guimauve'] {
   display: inline;
 }
+
+/* Chaque interaction répond : les pilules s'enfoncent au clic, les flèches ↗ et → avancent au survol */
+@media (prefers-reduced-motion: no-preference) {
+  .pilule {
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .pilule:active {
+    transform: scale(0.94);
+  }
+
+  a[data-fleche] span[aria-hidden] {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  a[data-fleche]:hover span[aria-hidden] {
+    transform: translate(3px, -1px);
+  }
+}

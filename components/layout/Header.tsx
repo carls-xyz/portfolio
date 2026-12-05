@@ -69,7 +69,7 @@ export default function Header({ github }: { github: string }) {
             <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </button>
-        <nav id={idMenu} aria-label="Navigation principale" className={styles.carte} hidden={!ouvert}>
+        <nav id={idMenu} aria-label="Navigation principale" className={styles.carte} data-ouvert={ouvert ? '' : undefined} inert={!ouvert}>
           <ul>
             {LIENS.slice(0, 1).map(l => (
               <li key={l.href}>

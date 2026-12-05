@@ -177,3 +177,15 @@ a {
     animation: none !important;
   }
 }
+
+/* Chaque dessin de la bestiole contient les quatre formes ; seule celle choisie s'affiche (sans clignotement) */
+[data-forme] {
+  display: none;
+}
+
+:root:not([data-bestiole]) [data-forme='bleu'],
+:root[data-bestiole='mousse'] [data-forme='mousse'],
+:root[data-bestiole='braise'] [data-forme='braise'],
+:root[data-bestiole='guimauve'] [data-forme='guimauve'] {
+  display: inline;
+}

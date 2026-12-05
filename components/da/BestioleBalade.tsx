@@ -1,21 +1,17 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react'
+import Sprite from '@/components/accueil/BestioleSprite'
 import styles from './BestioleBalade.module.css'
 
 /*
- * La bestiole de l'accueil, qui se promène : elle part vers un point au hasard (à 130 px au plus de
+ * La bestiole de l'accueil (celle que le visiteur a choisie, Bleu par défaut), qui se promène : elle part vers un point au hasard (à 130 px au plus de
  * sa place), marche en agitant les pattes, s'arrête un moment, repart. Un clic la fait sauter.
  * Rien ne bouge si le visiteur a demandé moins d'animations, et elle se met en pause hors de l'écran
  * ou quand l'onglet est caché.
  */
 const PORTEE = 130 // px de part et d'autre de sa place
 const VITESSE = 42 // px par seconde
-
-// 8 × 8 pixels : le corps, puis deux poses de pattes qui alternent pendant la marche
-const CORPS = 'M2 0h4v1H2zM1 1h6v1H1zM0 2h2v1H0zM3 2h2v1H3zM6 2h2v1H6zM0 3h8v2H0z'
-const PATTES_A = 'M1 5h2v1H1zM5 5h2v1H5zM1 6h1v1H1zM6 6h1v1H6z'
-const PATTES_B = 'M1 5h2v1H1zM5 5h2v1H5zM2 6h1v1H2zM5 6h1v1H5z'
 
 export default function BestioleBalade({ taille = 48 }: { taille?: number }) {
   const ref = useRef<HTMLButtonElement>(null)
@@ -85,14 +81,12 @@ export default function BestioleBalade({ taille = 48 }: { taille?: number }) {
           type="button"
           className={styles.bestiole}
           data-marche={marche ? '' : undefined}
-          data-gauche={gauche ? '' : undefined}
           onClick={() => setSaut(s => s + 1)}
           aria-label="la bestiole (cliquer pour la faire sauter)"
         >
-          <svg key={saut} width={taille} height={taille} viewBox="0 0 8 8" aria-hidden="true" shapeRendering="crispEdges" className={saut ? styles.saute : undefined}>
-            <path fill="currentColor" d={CORPS} />
-            <path fill="currentColor" d={PATTES_A} className={styles.pasA} />
-            <path fill="currentColor" d={PATTES_B} className={styles.pasB} />
+          {/* Le sprite de l'ancien site : 12 × 10 pixels, pieds en y = 0 ; il contient les quatre formes */}
+          <svg key={saut} width={Math.round((taille * 12) / 11)} height={taille} viewBox="0 -10 12 11" aria-hidden="true" shapeRendering="crispEdges" className={saut ? styles.saute : undefined}>
+            <Sprite marche={marche} versLaGauche={gauche} />
           </svg>
         </button>
       </span>

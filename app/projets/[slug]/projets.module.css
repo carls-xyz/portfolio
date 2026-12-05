@@ -34,7 +34,7 @@
   gap: 6px 12px;
   margin-top: 8px;
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .badge,
@@ -54,7 +54,7 @@
 .tagline {
   font-size: 16px;
   font-weight: 500;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 /* Le visuel du projet : sa couverture animée, dans un cadre gris très clair */
@@ -86,7 +86,7 @@
 }
 
 .prose {
-  color: rgba(var(--ink), 0.55);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .encadre {
@@ -147,7 +147,7 @@
 .choixNumero {
   grid-row: 1 / span 2;
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
   padding-top: 1px;
 }
 
@@ -199,7 +199,7 @@
 
 .suivantLabel {
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .suivantTitre {
@@ -208,7 +208,7 @@
 }
 
 .suivantAccroche {
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
 }
 
 .suivantFleche {

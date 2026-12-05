@@ -45,7 +45,7 @@
 }
 
 .resume {
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -53,7 +53,7 @@
 
 .meta {
   font-size: 13px;
-  color: rgba(var(--ink), 0.5);
+  color: rgba(var(--ink), var(--a-secondaire));
   text-align: right;
 }
 

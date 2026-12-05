@@ -65,7 +65,7 @@ export default function BestioleBalade({ taille = 48 }: { taille?: number }) {
   }, [])
 
   return (
-    <span className={styles.piste} style={{ width: taille }}>
+    <span className={styles.piste}>
       <span
         className={styles.porteur}
         style={{ transform: `translateX(${x}px)`, transitionDuration: `${duree}s` }}

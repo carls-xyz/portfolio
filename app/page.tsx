@@ -36,7 +36,7 @@ export default async function Home() {
           <h1 className={styles.nom}>carls-xyz</h1>
           <p className={styles.phrase}>développeur, étudiant à l&apos;iim. je construis des outils qui font gagner du temps : agents, sites, applications.</p>
           <div className={styles.actions}>
-            <Link href="/projets" className="pilule">voir les projets</Link>
+            <Link href="/projets" className="pilule" data-sombre="">voir les projets</Link>
             <Link href="/contact" className="pilule" data-nue="">me contacter</Link>
           </div>
           <ChoixBestiole />

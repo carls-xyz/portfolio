@@ -1,17 +1,10 @@
-/* Same form panel as before: opaque, a hairline, no blur or glow */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  background: var(--surface);
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  padding: 40px;
-  position: relative;
+  gap: 20px;
 }
 
-/* Champ leurre anti-robot : hors écran, sans display:none pour rester visible
-   aux remplisseurs automatiques simples, mais jamais aux visiteurs. */
+/* Piège à robots : invisible pour les visiteurs, rempli seulement par les robots */
 .honeypot {
   position: absolute;
   width: 1px;
@@ -24,30 +17,30 @@
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .label {
-  color: rgba(var(--ink), 0.9);
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 150ms ease-out;
+  font-size: 13px;
+  color: rgba(var(--ink), 0.5);
 }
 
 .formGroup:focus-within .label {
-  color: rgb(var(--gris-bleu));
+  color: rgb(var(--ink));
 }
 
 .input,
 .textarea {
-  padding: 16px 20px;
-  border-radius: 12px;
-  border: 1px solid rgba(var(--ink), 0.16);
-  background: var(--page);
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--chip);
   color: rgb(var(--ink));
-  font-size: 15px;
-  font-family: inherit;
-  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: var(--interlettrage);
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .input::placeholder,
@@ -57,130 +50,91 @@
 
 .input:hover,
 .textarea:hover {
-  border-color: rgba(var(--ink), 0.28);
-  background: rgba(var(--ink), 0.05);
+  background: var(--chip-hover);
 }
 
 .input:focus-visible,
 .textarea:focus-visible {
-  outline: 2px solid rgb(var(--focus));
-  outline-offset: 1px;
-  border-color: transparent;
-  background: rgba(var(--ink), 0.06);
+  outline: none;
+  background: var(--page);
+  border-color: rgba(var(--ink), 0.25);
 }
 
 .input[aria-invalid='true'],
 .textarea[aria-invalid='true'] {
-  border-color: rgba(239, 68, 68, 0.6);
+  border-color: rgb(214 60 90 / 0.7);
 }
 
 .textarea {
+  min-height: 132px;
   resize: vertical;
-  min-height: 140px;
-  line-height: 1.6;
 }
 
 .fieldError {
-  color: rgb(248, 113, 113);
-  font-size: 14px;
+  font-size: 13px;
+  color: rgb(200 50 80);
 }
 
+/* Envoyer : la pilule sombre */
 .button {
-  padding: 16px 32px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
+  align-self: flex-start;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  /* The page's one main action: filled with the site's accent, dark text on it in both themes */
-  background: rgb(var(--accent));
-  border: 1px solid transparent;
-  color: #111113;
-  transition: background-color 150ms ease-out, scale 120ms ease-out;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(var(--ink));
+  color: var(--page);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: var(--interlettrage);
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
 .button:hover:not(:disabled) {
-  background: rgb(var(--accent-clair));
+  background: rgba(var(--ink), 0.85);
 }
 
 .button:disabled {
+  opacity: 0.5;
   cursor: default;
 }
 
-.button:active:not(:disabled) {
-  scale: 0.98;
-}
-
-/* Spins only while a real request is in flight */
 .spinner {
-  width: 18px;
-  height: 18px;
-  border: 3px solid rgba(17, 17, 19, 0.3);
-  border-top-color: #111113;
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
   border-radius: 50%;
+  animation: tourne 0.8s linear infinite;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .spinner {
-    animation: spin 0.8s linear infinite;
-  }
-}
-
-@keyframes spin {
+@keyframes tourne {
   to {
     transform: rotate(360deg);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
 .message {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 500;
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  background: var(--chip);
 }
 
 .message.success {
-  border: 1px solid rgba(34, 197, 94, 0.4);
-  color: rgb(74, 222, 128);
+  color: rgb(var(--ink));
 }
 
 .message.error {
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: rgb(248, 113, 113);
-}
-
-@media (max-width: 768px) {
-  .form {
-    padding: 24px;
-    gap: 20px;
-  }
-
-  .input,
-  .textarea {
-    padding: 12px 16px;
-    font-size: 14px;
-  }
-
-  .button {
-    padding: 12px 24px;
-    font-size: 14px;
-  }
-}
-
-/* Light theme: the same blue, green and red, darkened enough to read on paper */
-:global([data-theme='light']) .fieldError,
-:global([data-theme='light']) .message.error {
-  color: rgb(185, 28, 28);
-}
-
-:global([data-theme='light']) .message.success {
-  color: rgb(21, 128, 61);
+  color: rgb(200 50 80);
 }

@@ -2,70 +2,59 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useLayoutEffect, useRef } from 'react'
-import Palette from './Palette'
 import Theme from './Theme'
-import { useVerre } from './verre'
 import styles from './Header.module.css'
 
+/*
+ * La barre du haut : le pseudo en haut à gauche, la navigation en haut à droite. La page en cours est
+ * une pilule pleine, les autres des liens nus. Sur téléphone, github et le mode nuit passent dans le
+ * menu « plus ».
+ */
 const LIENS = [
-  { href: '/', label: 'Accueil' },
-  { href: '/projets', label: 'Projets' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/projets', label: 'projets' },
+  { href: '/contact', label: 'contact' },
 ]
 
-function actif(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname.startsWith(href)
-}
-
-export default function Header() {
+/** github : l'adresse du profil, passée par la mise en page (côté serveur) */
+export default function Header({ github }: { github: string }) {
   const pathname = usePathname()
-  const menu = useRef<HTMLUListElement>(null)
-  const barre = useRef<HTMLElement>(null)
-  // Liquid glass: the content scrolls under the nav, so the ink follows what is behind it
-  useVerre(barre, { lentille: true, memoire: 'nav', suitDefilement: true })
-
-  // One pill glides to the current page; it re-measures when the menu resizes
-  useLayoutEffect(() => {
-    const ul = menu.current
-    if (!ul) return
-    const placer = () => {
-      const lien = ul.querySelector<HTMLElement>('[aria-current="page"]')
-      if (!lien) {
-        ul.style.setProperty('--pastille-o', '0')
-        return
-      }
-      const x = lien.getBoundingClientRect().left - ul.getBoundingClientRect().left
-      ul.style.setProperty('--pastille-x', `${x}px`)
-      ul.style.setProperty('--pastille-w', `${lien.offsetWidth}px`)
-      ul.style.setProperty('--pastille-o', '1')
-    }
-    placer()
-    const ro = new ResizeObserver(placer)
-    ro.observe(ul)
-    return () => ro.disconnect()
-  }, [pathname])
-
   return (
-    <header className={styles.header}>
-      <nav ref={barre} className={styles.nav} aria-label="Navigation principale" data-verre="">
-        <ul ref={menu} className={styles.menu}>
-          {LIENS.map(lien => (
-            <li key={lien.href}>
-              <Link
-                href={lien.href}
-                className={styles.link}
-                aria-current={actif(pathname, lien.href) ? 'page' : undefined}
-              >
-                {lien.label}
-              </Link>
-            </li>
-          ))}
+    <header className={styles.barre}>
+      <Link href="/" className={styles.logo} aria-current={pathname === '/' ? 'page' : undefined}>
+        carls-xyz
+      </Link>
+      <nav aria-label="Navigation principale">
+        <ul className={styles.liens}>
+          {LIENS.map(l => {
+            const actif = pathname.startsWith(l.href)
+            return (
+              <li key={l.href}>
+                <Link href={l.href} className="pilule" data-nue={actif ? undefined : ''} aria-current={actif ? 'page' : undefined}>
+                  {l.label}
+                </Link>
+              </li>
+            )
+          })}
+          <li className={styles.large}>
+            <a href={github} className="pilule" data-nue="" target="_blank" rel="noopener noreferrer">
+              github
+            </a>
+          </li>
+          <li className={styles.large}>
+            <Theme />
+          </li>
+          <li className={styles.etroit}>
+            <details className={styles.plus}>
+              <summary className="pilule" data-nue="">plus</summary>
+              <div className={styles.menu}>
+                <a href={github} className="pilule" data-nue="" target="_blank" rel="noopener noreferrer">
+                  github ↗
+                </a>
+                <Theme />
+              </div>
+            </details>
+          </li>
         </ul>
-        <div className={styles.outils}>
-          <Palette />
-          <Theme />
-        </div>
       </nav>
     </header>
   )

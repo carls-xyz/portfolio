@@ -86,7 +86,7 @@ function Dessin({ slug }: { slug: string }) {
           <circle cx={100} cy={170} r={10} fill={BLUE} />
           <circle cx={340} cy={170} r={10} fill={BLUE} />
           <circle cx={500} cy={170} r={10} fill={BLUE} />
-          <circle className={styles.voyageur} style={{ offsetPath: `path('${chemin}')` }} r={6} fill="#ffffff" />
+          <circle className={styles.voyageur} style={{ offsetPath: `path('${chemin}')` }} r={6} fill="rgb(var(--ink))" />
         </>
       )
     }
@@ -280,7 +280,7 @@ function Dessin({ slug }: { slug: string }) {
               strokeOpacity={0.6}
             />
           ))}
-          <rect x={268} y={138} width={64} height={64} rx={14} fill="#0f0f10" stroke={BLUE} strokeOpacity={0.8} strokeWidth={3} />
+          <rect x={268} y={138} width={64} height={64} rx={14} fill="var(--surface)" stroke={BLUE} strokeOpacity={0.8} strokeWidth={3} />
           <path
             className={styles.trace}
             style={{ ['--i' as string]: 6 }}
@@ -351,7 +351,7 @@ export default function Cover({ slug, className, entree }: Props) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width={600} height={340} fill="#0f0f10" />
+      <rect width={600} height={340} fill="var(--surface)" />
       <Dessin slug={slug} />
     </svg>
   )

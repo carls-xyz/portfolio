@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { CLE_THEME } from './scriptTheme'
 
 /*
- * The site's theme: dark by default, light when the visitor picked it. The
+ * The site's theme: light by default, dark (« mode nuit ») when the visitor picked it. The
  * choice lives in localStorage and on <html data-theme>, set before the first
  * paint by the script in the root layout (scriptTheme.ts), so there is no flash.
  */
@@ -13,16 +13,16 @@ function abonner(rappel: () => void) {
   window.addEventListener('theme', rappel)
   return () => window.removeEventListener('theme', rappel)
 }
-const lireClair = () => document.documentElement.dataset.theme === 'light'
+const lireClair = () => document.documentElement.dataset.theme !== 'dark'
 
-/** True in the light theme; false on the server, where the dark default renders */
+/** True in the light theme; true on the server, where the light default renders */
 export function useThemeClair() {
-  return useSyncExternalStore(abonner, lireClair, () => false)
+  return useSyncExternalStore(abonner, lireClair, () => true)
 }
 
 export function appliquerTheme(clair: boolean) {
-  if (clair) document.documentElement.dataset.theme = 'light'
-  else delete document.documentElement.dataset.theme
+  if (clair) delete document.documentElement.dataset.theme
+  else document.documentElement.dataset.theme = 'dark'
   try {
     localStorage.setItem(CLE_THEME, clair ? 'light' : 'dark')
   } catch {}

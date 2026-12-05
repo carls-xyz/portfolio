@@ -9,6 +9,7 @@ export const metadata = {
 }
 
 export default async function ProjetsPage() {
+  // Render the folder named in the URL in the initial HTML.
   await connection()
 
   return (

@@ -1,0 +1,28 @@
+.choix {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tete {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+.tete:hover {
+  opacity: 1;
+}
+
+.tete[aria-pressed='true'] {
+  opacity: 1;
+  background: var(--chip);
+}

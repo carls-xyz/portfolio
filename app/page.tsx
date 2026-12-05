@@ -100,7 +100,7 @@ export default async function Home() {
                       dernière activité : {activite.derniere.depot}, le {jourCourt(activite.derniere.date)}
                     </span>
                   )}
-                  <a href={`https://github.com/${UTILISATEUR_GITHUB}`} target="_blank" rel="noopener noreferrer" className={styles.petit}>profil ↗</a>
+                  <a href={`https://github.com/${UTILISATEUR_GITHUB}`} target="_blank" rel="noopener noreferrer" className={styles.petit} data-fleche="">profil <span aria-hidden="true">↗</span></a>
                 </p>
               </article>
             )}
@@ -114,7 +114,7 @@ export default async function Home() {
                   <p className="secondaire">{dernier.tagline}</p>
                 </div>
               </div>
-              <Link href={`/projets/${dernier.slug}`} className={styles.petit}>voir le projet →</Link>
+              <Link href={`/projets/${dernier.slug}`} className={styles.petit} data-fleche="">voir le projet <span aria-hidden="true">→</span></Link>
             </article>
           </div>
 

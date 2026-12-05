@@ -114,7 +114,7 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
                 aria-hidden={j.n > 0 ? undefined : true}
                 onFocus={e => montrer(e.currentTarget)}
                 onBlur={() => setBulle(null)}
-                style={i === 0 ? { gridRowStart: decalage + 1 } : undefined}
+                style={{ gridRowStart: i === 0 ? decalage + 1 : undefined, '--x': Math.floor((i + decalage) / 7) / colonnes } as CSSProperties}
               />
             ))}
           </ol>

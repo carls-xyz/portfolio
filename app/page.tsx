@@ -7,6 +7,7 @@ import { libelleCiel } from '@/components/accueil/ciel'
 import { CLE_DOSSIER, projets } from '@/data/projets'
 import { lireMeteo } from '@/lib/meteo'
 import { lireActivite, UTILISATEUR_GITHUB } from '@/lib/github'
+import CalendrierGitHub from '@/components/da/CalendrierGitHub'
 import styles from './accueil.module.css'
 
 export const metadata = {
@@ -26,8 +27,6 @@ export default async function Home() {
   const dernier = projets[0]
   const mois = (date: string) => new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'UTC' }).format(new Date(`${date.slice(0, 10)}T00:00:00Z`))
   const jourCourt = (date: string) => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${date.slice(0, 10)}T00:00:00Z`))
-  // Les 26 dernières semaines, une colonne par semaine
-  const semaines = activite ? activite.jours.slice(-26 * 7) : []
 
   return (
     <>
@@ -40,10 +39,6 @@ export default async function Home() {
             <Link href="/projets" className="pilule">voir les projets</Link>
             <Link href="/contact" className="pilule" data-nue="">me contacter</Link>
           </div>
-          <Link href="/projets/clark" className={styles.clark}>
-            <Orbe teinte="clark" />
-            <span>parler à clark</span>
-          </Link>
           <ChoixBestiole />
         </div>
 
@@ -98,11 +93,7 @@ export default async function Home() {
                 <p className={styles.titre}>
                   {activite.total} contributions {activite.depuis ? `depuis ${mois(activite.depuis)}` : 'en un an'}
                 </p>
-                <ol className={styles.contributions} aria-label="contributions des six derniers mois">
-                  {semaines.map(j => (
-                    <li key={j.date} data-niveau={j.niveau} title={`${j.n} le ${jourCourt(j.date)}`} />
-                  ))}
-                </ol>
+                <CalendrierGitHub jours={activite.jours} />
                 <p className={styles.ligne}>
                   {activite.derniere && (
                     <span className={`secondaire ${styles.petit}`}>

@@ -7,7 +7,7 @@ import styles from './ChoixBestiole.module.css'
 
 /*
  * Quatre petites têtes pour choisir sa bestiole : Bleu (Clark), Mousse, Braise ou Guimauve, l'équipe
- * de Clark. Le choix change la bestiole qui se promène et la teinte de l'orbe de Clark ; il est gardé
+ * de Clark. Le choix change la bestiole qui se promène ; il est gardé
  * dans le navigateur pour la visite suivante.
  */
 export default function ChoixBestiole() {

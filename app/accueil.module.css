@@ -34,21 +34,6 @@
   gap: 8px;
 }
 
-.clark {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding-top: 20px;
-  font-size: 13px;
-  color: rgba(var(--ink), 0.5);
-  text-decoration: none;
-}
-
-.clark:hover {
-  color: rgb(var(--ink));
-}
-
 .coin {
   position: absolute;
   bottom: 92px;
@@ -187,26 +172,6 @@
 }
 
 /* La grille des contributions : une colonne par semaine, du plus clair au plus foncé */
-.contributions {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, 9px);
-  grid-auto-columns: 9px;
-  gap: 3px;
-  list-style: none;
-  overflow: hidden;
-}
-
-.contributions li {
-  border-radius: 2.5px;
-  background: rgba(var(--ink), 0.06);
-}
-
-.contributions li[data-niveau='1'] { background: rgba(var(--ink), 0.18); }
-.contributions li[data-niveau='2'] { background: rgba(var(--ink), 0.34); }
-.contributions li[data-niveau='3'] { background: rgba(var(--ink), 0.56); }
-.contributions li[data-niveau='4'] { background: rgba(var(--ink), 0.85); }
-
 .projet {
   display: flex;
   align-items: center;

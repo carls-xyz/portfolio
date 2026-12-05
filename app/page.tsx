@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Orbe from '@/components/da/Orbe'
-import BestiolePixel from '@/components/da/Bestiole'
+import BestioleBalade from '@/components/da/BestioleBalade'
 import Horloge from '@/components/accueil/Horloge'
 import { libelleCiel } from '@/components/accueil/ciel'
 import { CLE_DOSSIER, projets } from '@/data/projets'
@@ -32,7 +32,7 @@ export default async function Home() {
     <>
       <section className={styles.ecran}>
         <div className={styles.centre}>
-          <BestiolePixel />
+          <BestioleBalade />
           <h1 className={styles.nom}>carls-xyz</h1>
           <p className={styles.phrase}>développeur, étudiant à l&apos;iim. je construis des outils qui font gagner du temps : agents, sites, applications.</p>
           <div className={styles.actions}>

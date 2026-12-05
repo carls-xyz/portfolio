@@ -1,102 +1,52 @@
 @import "tailwindcss";
 
 /*
- * Base. The original direction is kept (dark page, white text, one blue
- * accent); the design-skill pass only removed
- * its generic effects: glass, glows, gradient text, colour washes, entrance
- * animations everywhere and hover lifts.
+ * Nouvelle direction (décembre 2026, maquettes Figma « portfolio — nouvelle DA ») : une page blanche,
+ * presque vide, tout en minuscules, une seule police (Inter 400 et 500) à l'interlettrage serré, des
+ * pilules gris très clair pour les actions, les infos rangées dans les coins de l'écran. Les orbes en
+ * dégradé (components/da/Orbe.tsx) sont la touche de couleur, voulue par l'utilisateur.
+ *
+ * Clair par défaut ; « mode nuit » (data-theme='dark', bouton dans la barre du haut) échange les mêmes
+ * rôles. Les noms des variables sont ceux d'avant : les composants des pages projet (schémas, diff,
+ * capture) suivent sans changement.
  */
-
-/*
- * Colour tokens. Dark is the site's own direction and the default; the light
- * theme (toggle in the nav, saved per visitor) swaps the same roles. Text and
- * hairlines are --ink at an opacity, so one value flips them all.
- */
-/* Light graphite planes: still dark, but each layer separates from the one below */
 :root {
-  color-scheme: dark;
-  --page: #111113;
-  --surface: #1a1a1d;
-  --surface-raised: #232327;
-  --ink: 255, 255, 255;
-  --line: rgba(var(--ink), 0.12);
-  /*
-   * The accent, set by the creature the visitor picked on the home page (blue
-   * by default; see the [data-bestiole] blocks below): the colour itself, a
-   * light version for text on dark, a deep one for text on light.
-   */
-  --accent: 97, 167, 213;
-  --accent-clair: 186, 215, 253;
-  --accent-sombre: 30, 96, 146;
-  /* Accent-coloured text, blue-grey for secondary text, the focus ring */
-  --bleu-texte: var(--accent-clair);
-  --gris-bleu: 194, 221, 230;
-  --focus: var(--accent);
-  --metal-face: #131619;
-  /* Opacities for muted text: dark ink on paper needs a little more to stay readable */
-  --a-faible: 0.5;
-  --a-moyen: 0.6;
-  --a-lien: 0.85;
-  /* Display voice for large titles only; body text keeps the system font */
-  --font-display: 'Space Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  /* The home page's section titles: a pixel monospace that matches the creature */
-  --font-section: 'Departure Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-}
-
-/* Warm paper planes, near-black ink, the same blue darkened enough to read as text */
-:root[data-theme='light'] {
   color-scheme: light;
-  --page: #f2f1ed;
-  --surface: #fbfaf7;
+  --page: #ffffff;
+  --surface: #f4f4f5;
   --surface-raised: #ffffff;
-  --ink: 24, 26, 30;
+  --ink: 29, 29, 31;
+  --line: rgba(var(--ink), 0.08);
+  --chip: rgba(0, 0, 0, 0.05);
+  --chip-hover: rgba(0, 0, 0, 0.08);
+  --accent: 47, 111, 214;
+  --accent-clair: 47, 111, 214;
+  --accent-sombre: 30, 80, 170;
   --bleu-texte: var(--accent-sombre);
-  --gris-bleu: 50, 62, 70;
-  --focus: var(--accent-sombre);
-  --metal-face: #eef3f8;
-  --a-faible: 0.66;
-  --a-moyen: 0.72;
+  --gris-bleu: 60, 64, 72;
+  --focus: var(--accent);
+  --metal-face: #f4f4f5;
+  --a-faible: 0.5;
+  --a-moyen: 0.55;
   --a-lien: 1;
+  --font-display: var(--font-inter), Inter, -apple-system, system-ui, sans-serif;
+  --font-section: var(--font-inter), Inter, -apple-system, system-ui, sans-serif;
+  --interlettrage: -0.04em;
 }
 
-/* The other creatures and their accents (components/accueil/bestioles.ts) */
-:root[data-bestiole='mousse'] {
-  --accent: 126, 191, 122;
-  --accent-clair: 196, 232, 190;
-  --accent-sombre: 36, 96, 44;
-}
-
-:root[data-bestiole='braise'] {
-  --accent: 238, 138, 82;
-  --accent-clair: 250, 205, 175;
-  --accent-sombre: 146, 60, 16;
-}
-
-:root[data-bestiole='guimauve'] {
-  --accent: 228, 140, 176;
-  --accent-clair: 247, 200, 220;
-  --accent-sombre: 160, 50, 100;
-}
-
-/* Every drawing of the creature holds the four shapes; only the chosen one shows */
-[data-forme] {
-  display: none;
-}
-
-:root:not([data-bestiole]) [data-forme='bleu'],
-:root[data-bestiole='mousse'] [data-forme='mousse'],
-:root[data-bestiole='braise'] [data-forme='braise'],
-:root[data-bestiole='guimauve'] [data-forme='guimauve'] {
-  display: inline;
-}
-
-/* Departure Mono, self-hosted (MIT licence: public/fonts/DepartureMono-LICENSE.txt) */
-@font-face {
-  font-family: 'Departure Mono';
-  src: url('/fonts/DepartureMono-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0c0c0d;
+  --surface: #161618;
+  --surface-raised: #1c1c1f;
+  --ink: 242, 242, 242;
+  --chip: rgba(255, 255, 255, 0.08);
+  --chip-hover: rgba(255, 255, 255, 0.12);
+  --accent: 127, 176, 255;
+  --accent-clair: 127, 176, 255;
+  --accent-sombre: 127, 176, 255;
+  --gris-bleu: 200, 204, 212;
+  --metal-face: #161618;
 }
 
 * {
@@ -106,15 +56,86 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: var(--interlettrage);
+  text-transform: lowercase;
   background-color: var(--page);
-  min-height: 100vh;
   color: rgb(var(--ink));
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Le code, les champs et les noms propres saisis gardent leur casse */
+code, pre, kbd, input, textarea, [data-casse] {
+  text-transform: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* Pilule : l'action de base du site (texte 13, fond gris très clair, rayon 14) */
+.pilule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: var(--interlettrage);
+  color: rgb(var(--ink));
+  background: var(--chip);
+  text-decoration: none;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.pilule:hover {
+  background: var(--chip-hover);
+}
+
+.pilule[data-nue] {
+  background: transparent;
+}
+
+.pilule[data-nue]:hover {
+  background: var(--chip);
+}
+
+/* La pilule sombre des actions principales (contact, envoyer) */
+.pilule[data-sombre] {
+  background: rgb(var(--ink));
+  color: var(--page);
+}
+
+.pilule[data-sombre]:hover {
+  background: rgba(var(--ink), 0.85);
+}
+
+.secondaire {
+  color: rgba(var(--ink), 0.5);
 }
 
 :focus-visible {
   outline: 2px solid rgb(var(--focus));
   outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Lien d'évitement : visible seulement au clavier */
@@ -124,10 +145,10 @@ body {
   left: 8px;
   z-index: 2000;
   padding: 8px 12px;
-  border-radius: 8px;
-  background: white;
-  color: black;
-  font-size: 14px;
+  border-radius: 14px;
+  background: rgb(var(--ink));
+  color: var(--page);
+  font-size: 13px;
   text-decoration: none;
   transform: translateY(-200%);
 }
@@ -136,18 +157,12 @@ body {
   transform: none;
 }
 
-/* Page transitions: the shared cover glides, the rest crossfades quickly. Off when motion is unwelcome. */
-::view-transition-group(*) {
-  animation-duration: 420ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+/* Changements de page : un fondu court. Coupé si le visiteur demande moins d'animations. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 200ms;
 }
 
-/* Theme switch: the new page grows in a circle from the button (Theme.tsx), nothing else moves */
 :root[data-transition='theme']::view-transition-old(*),
 :root[data-transition='theme']::view-transition-new(*),
 :root[data-transition='theme']::view-transition-group(*) {
@@ -160,194 +175,5 @@ body {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-/* The liquid metal ring (projets.module.css .lienMetal) turns these two angles */
-@property --metal-a {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --metal-b {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-/* The creature's room: a dark wall at night-time colours, a pale one in the light theme */
-:root[data-theme='light'] {
-  --bestiole-mur: #dde3e8;
-  --ombre-metal: rgba(30, 60, 90, 0.18);
-}
-
-/*
- * A project card growing into its page (and back): the box grows, and both
- * snapshots keep their own proportions, pinned to the top, instead of being
- * stretched; they crossfade inside it.
- */
-::view-transition-old(.carte),
-::view-transition-new(.carte) {
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-/*
- * ---------- Liquid glass ----------
- * A material for the few surfaces that sit over real content (the floating nav,
- * the folders' front panels, the ⌘K palette, the calendar's tooltip). A surface
- * opts in with the data-verre attribute and four declarations:
- *   background: var(--verre-fond); backdrop-filter: var(--verre-filtre);
- *   box-shadow: var(--verre-bord); color: var(--verre-encre);
- * plus an optional ::before with --verre-reflet / --verre-lueur for the inner
- * light. components/layout/verre.ts sets data-encre (which ink reads best over
- * what is behind), --verre-densite, --verre-sat-garde and the rim lens.
- * Surfaces over the plain page stay solid: glass over a flat colour is just grey.
- * An explicit exception to the site's no-glass rule, asked for on 2026-11-04.
- */
-
-/* Numbers registered so a surface glides between states instead of jumping */
-@property --verre-k {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
-}
-
-@property --verre-densite {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
-}
-
-@property --verre-sat-garde {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
-}
-
-@property --verre-survol {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 1;
-}
-
-/* The visitor's tint settings (0 to 1.5, 1 = as designed), one per theme; set by the reglages */
-:root {
-  --verre-reglage-clair: 1;
-  --verre-reglage-sombre: 1;
-}
-
-/* Dark theme: smoked glass that dims like a multiply, edge and inner light at a third */
-[data-verre] {
-  /* Never inherit a lens from a glass surface around this one (the palette sits inside the nav):
-     each surface only gets the one verre.ts sets on it */
-  --verre-lentille: initial;
-  --verre-k: var(--verre-reglage-sombre);
-  --verre-teinte: 20 20 24;
-  --verre-alpha-min: 0.16;
-  --verre-alpha-max: 0.38;
-  --verre-sat: 1.6;
-  --verre-lum: 0.8;
-  --verre-bord:
-    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.32), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.18),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 0 0 0.5px rgb(0 0 0 / 0.5), 0 8px 28px rgb(0 0 0 / 0.35);
-  --verre-reflet: radial-gradient(120% 100% at 0% 0%, rgb(255 255 255 / 0.1), transparent 55%);
-  --verre-lueur:
-    inset 0 1px 6px rgb(255 255 255 / 0.12), inset 1px 0 6px rgb(255 255 255 / 0.07),
-    inset 0 -2px 6px rgb(0 0 0 / 0.15);
-  /* Light ink: everything drawn on the glass adds light */
-  --ink: 255, 255, 255;
-  --verre-encre: rgb(255 255 255 / 0.94);
-  --verre-encre-2: rgb(235 235 245 / 0.64);
-  --verre-melange: plus-lighter;
-
-  /* The material itself, from the tokens above */
-  --verre-alpha: calc(
-    (var(--verre-alpha-min) + (var(--verre-alpha-max) - var(--verre-alpha-min)) * var(--verre-densite)) *
-      var(--verre-k) * var(--verre-survol)
-  );
-  --verre-fond: rgb(var(--verre-teinte) / var(--verre-alpha));
-  /* Below 1 the saturation and brightness shift thin out with the tint; at 0 only blur, rim and shadow remain */
-  --verre-filtre: blur(var(--verre-flou, 2px))
-    saturate(calc(1 + (var(--verre-sat) - 1) * min(var(--verre-k), 1) * var(--verre-sat-garde)))
-    brightness(calc(1 + (var(--verre-lum) - 1) * min(var(--verre-k), 1))) var(--verre-lentille, );
-  transition:
-    --verre-k 400ms ease-out,
-    --verre-densite 400ms ease-out,
-    --verre-sat-garde 400ms ease-out,
-    --verre-survol 200ms ease-out;
-}
-
-/* Light theme, over a light area: clear glass, the colour comes from behind, dark ink */
-:root[data-theme='light'] [data-verre] {
-  --verre-k: var(--verre-reglage-clair);
-  --verre-teinte: 255 255 255;
-  --verre-alpha-min: 0.06;
-  --verre-alpha-max: 0.22;
-  --verre-sat: 1.8;
-  --verre-lum: 1.06;
-  --verre-bord:
-    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / 0.95), inset -1.5px -1.5px 1px -1px rgb(255 255 255 / 0.55),
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 6px 24px rgb(0 0 0 / 0.08);
-  --verre-reflet: radial-gradient(120% 100% at 0% 0%, rgb(255 255 255 / 0.3), transparent 55%);
-  --verre-lueur:
-    inset 0 1px 6px rgb(255 255 255 / 0.35), inset 1px 0 6px rgb(255 255 255 / 0.2), inset 0 -2px 6px rgb(0 0 0 / 0.05);
-  --ink: 0, 0, 0;
-  --verre-encre: rgb(0 0 0 / 0.86);
-  --verre-encre-2: rgb(60 60 67 / 0.7);
-  --verre-melange: multiply;
-}
-
-/* Light theme, over a dark area (data-encre set by verre.ts): smoked glass, light ink */
-:root[data-theme='light'] [data-verre][data-encre='claire'] {
-  --verre-teinte: 16 18 22;
-  --verre-alpha-min: 0.1;
-  --verre-alpha-max: 0.3;
-  --verre-sat: 1.7;
-  --verre-lum: 0.85;
-  --verre-bord: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 0.5px rgb(0 0 0 / 0.35), 0 6px 24px rgb(0 0 0 / 0.18);
-  --verre-reflet: radial-gradient(120% 100% at 0% 0%, rgb(255 255 255 / 0.1), transparent 55%);
-  --verre-lueur: inset 0 1px 6px rgb(255 255 255 / 0.12), inset 0 -2px 6px rgb(0 0 0 / 0.15);
-  --ink: 255, 255, 255;
-  --verre-encre: rgb(255 255 255 / 0.94);
-  --verre-encre-2: rgb(235 235 245 / 0.64);
-  --verre-melange: plus-lighter;
-}
-
-/* What is drawn on the glass blends with it: multiply on light glass, plus-lighter on dark */
-[data-verre] :is(a, span, strong, p, kbd, svg, label, input, h2) {
-  mix-blend-mode: var(--verre-melange);
-}
-
-/* Hover thickens the tint a little instead of lifting a shadow */
-@media (hover: hover) {
-  [data-verre]:hover {
-    --verre-survol: 1.14;
-  }
-}
-
-/* Less transparency asked for: the same tint, solid */
-@media (prefers-reduced-transparency: reduce) {
-  [data-verre] {
-    --verre-fond: rgb(var(--verre-teinte));
-    --verre-filtre: none;
-  }
-}
-
-/* Forced colours: a plain system surface */
-@media (forced-colors: active) {
-  [data-verre] {
-    --verre-fond: Canvas;
-    --verre-filtre: none;
-    --verre-bord: none;
-    --verre-reflet: none;
-    --verre-lueur: none;
-    --verre-encre: CanvasText;
-  }
-
-  [data-verre] :is(a, span, strong, p, kbd, svg, label, input, h2) {
-    mix-blend-mode: normal;
   }
 }

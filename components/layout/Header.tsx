@@ -2,13 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useId, useRef, useState } from 'react'
 import Theme from './Theme'
 import styles from './Header.module.css'
 
 /*
- * La barre du haut : le pseudo en haut à gauche, la navigation en haut à droite. La page en cours est
- * une pilule pleine, les autres des liens nus. Sur téléphone, github et le mode nuit passent dans le
- * menu « plus ».
+ * La barre du haut : le pseudo à gauche, un bouton rond « + » à droite. Il ouvre une carte avec
+ * projets, github, contact et le mode nuit ; le « + » tourne en « × » tant qu'elle est ouverte.
+ * Elle se ferme avec Échap, un clic à côté ou un changement de page.
  */
 const LIENS = [
   { href: '/projets', label: 'projets' },
@@ -18,44 +19,83 @@ const LIENS = [
 /** github : l'adresse du profil, passée par la mise en page (côté serveur) */
 export default function Header({ github }: { github: string }) {
   const pathname = usePathname()
+  const [ouvert, setOuvert] = useState(false)
+  const [page, setPage] = useState(pathname)
+  const zone = useRef<HTMLDivElement>(null)
+  const bouton = useRef<HTMLButtonElement>(null)
+  const idMenu = useId()
+
+  // Changement de page : la carte se referme
+  if (page !== pathname) {
+    setPage(pathname)
+    setOuvert(false)
+  }
+
+  useEffect(() => {
+    if (!ouvert) return
+    const clic = (e: PointerEvent) => {
+      if (!zone.current?.contains(e.target as Node)) setOuvert(false)
+    }
+    const touche = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOuvert(false)
+        bouton.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', clic)
+    document.addEventListener('keydown', touche)
+    return () => {
+      document.removeEventListener('pointerdown', clic)
+      document.removeEventListener('keydown', touche)
+    }
+  }, [ouvert])
+
   return (
     <header className={styles.barre}>
       <Link href="/" className={styles.logo} aria-current={pathname === '/' ? 'page' : undefined}>
         carls-xyz
       </Link>
-      <nav aria-label="Navigation principale">
-        <ul className={styles.liens}>
-          {LIENS.map(l => {
-            const actif = pathname.startsWith(l.href)
-            return (
+      <div className={styles.zone} ref={zone}>
+        <button
+          ref={bouton}
+          type="button"
+          className={styles.bouton}
+          aria-expanded={ouvert}
+          aria-controls={idMenu}
+          aria-label={ouvert ? 'fermer le menu' : 'ouvrir le menu'}
+          onClick={() => setOuvert(o => !o)}
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className={styles.plus}>
+            <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </svg>
+        </button>
+        <nav id={idMenu} aria-label="Navigation principale" className={styles.carte} hidden={!ouvert}>
+          <ul>
+            {LIENS.slice(0, 1).map(l => (
               <li key={l.href}>
-                <Link href={l.href} className="pilule" data-nue={actif ? undefined : ''} aria-current={actif ? 'page' : undefined}>
+                <Link href={l.href} className={styles.entree} aria-current={pathname.startsWith(l.href) ? 'page' : undefined}>
                   {l.label}
                 </Link>
               </li>
-            )
-          })}
-          <li className={styles.large}>
-            <a href={github} className="pilule" data-nue="" target="_blank" rel="noopener noreferrer">
-              github
-            </a>
-          </li>
-          <li className={styles.large}>
-            <Theme />
-          </li>
-          <li className={styles.etroit}>
-            <details className={styles.plus}>
-              <summary className="pilule" data-nue="">plus</summary>
-              <div className={styles.menu}>
-                <a href={github} className="pilule" data-nue="" target="_blank" rel="noopener noreferrer">
-                  github ↗
-                </a>
-                <Theme />
-              </div>
-            </details>
-          </li>
-        </ul>
-      </nav>
+            ))}
+            <li>
+              <a href={github} className={styles.entree} target="_blank" rel="noopener noreferrer">
+                github
+              </a>
+            </li>
+            {LIENS.slice(1).map(l => (
+              <li key={l.href}>
+                <Link href={l.href} className={styles.entree} aria-current={pathname.startsWith(l.href) ? 'page' : undefined}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Theme className={styles.entree} avecIcone />
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
   )
 }

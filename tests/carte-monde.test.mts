@@ -35,12 +35,29 @@ test('every continent is a closed path that stays inside the frame', () => {
   }
 })
 
-test('Paris falls within the bounds of Eurasia, west of its middle', () => {
+/** Ray casting: is the point inside the closed outline? */
+function dedans(p: { x: number; y: number }, contour: { x: number; y: number }[]): boolean {
+  let dans = false
+  for (let i = 0, j = contour.length - 1; i < contour.length; j = i++) {
+    const a = contour[i]
+    const b = contour[j]
+    if ((a.y > p.y) !== (b.y > p.y) && p.x < a.x + ((p.y - a.y) / (b.y - a.y)) * (b.x - a.x)) dans = !dans
+  }
+  return dans
+}
+
+test('the dot is on land: inside the outline of Eurasia, and of no other continent', () => {
+  for (const { nom, d } of CONTINENTS) {
+    assert.equal(dedans(PARIS, points(d)), nom === 'eurasie', nom)
+  }
+})
+
+test('the ray casting itself tells land from sea', () => {
   const eurasie = CONTINENTS.find(c => c.nom === 'eurasie')
   assert.ok(eurasie)
-  const pts = points(eurasie.d)
-  const xs = pts.map(p => p.x)
-  const ys = pts.map(p => p.y)
-  assert.ok(PARIS.x > Math.min(...xs) && PARIS.x < (Math.min(...xs) + Math.max(...xs)) / 2)
-  assert.ok(PARIS.y > Math.min(...ys) && PARIS.y < Math.max(...ys))
+  const contour = points(eurasie.d)
+  // Mid-Atlantic and the Bay of Bengal are outside, central Siberia is inside
+  assert.equal(dedans(projeter(-30, 45), contour), false)
+  assert.equal(dedans(projeter(88, 15), contour), false)
+  assert.equal(dedans(projeter(100, 60), contour), true)
 })

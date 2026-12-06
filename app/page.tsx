@@ -3,6 +3,7 @@ import Orbe from '@/components/da/Orbe'
 import BestioleBalade from '@/components/da/BestioleBalade'
 import ChoixBestiole from '@/components/da/ChoixBestiole'
 import Horloge from '@/components/accueil/Horloge'
+import CarteMonde from '@/components/accueil/CarteMonde'
 import { libelleCiel } from '@/components/accueil/ciel'
 import { CLE_DOSSIER, projets } from '@/data/projets'
 import { lireMeteo } from '@/lib/meteo'
@@ -67,7 +68,10 @@ export default async function Home() {
           <div className={styles.grille}>
             <article className={styles.carte}>
               <p className={`secondaire ${styles.petit}`}>paris · <Horloge format="moment" /> · utc+1</p>
-              <p className={styles.grand}><Horloge format="complet" /></p>
+              <div className={styles.heureEtCarte}>
+                <p className={styles.grand}><Horloge format="complet" /></p>
+                <CarteMonde />
+              </div>
               {meteo && (
                 <>
                   <p className={styles.ligne}>

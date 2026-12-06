@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { UTILISATEUR_GITHUB } from "@/lib/github";
 import { URL_SITE } from "@/lib/partage";
 import { SCRIPT_THEME } from "@/components/layout/scriptTheme";
+import { Analytics } from "@vercel/analytics/next";
 
 // Inter, la seule police du site (400 et 500), servie par Next sans requête à Google côté visiteur
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-inter", display: "swap" });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header github={`https://github.com/${UTILISATEUR_GITHUB}`} />
         <main id="contenu">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

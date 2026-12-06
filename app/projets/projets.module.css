@@ -78,7 +78,7 @@
   }
 
   .ligne > :nth-child(1) { grid-area: pastille; }
-  .nom { grid-area: nom; }
+  .nom { grid-area: nom; text-decoration: underline; }
   .resume { grid-area: resume; white-space: normal; }
   .ligne > :nth-child(4) { grid-area: meta; text-align: left; }
   .ligne > :nth-child(5) { display: none; }

@@ -1,0 +1,27 @@
+/* Petite : 120 px au plus, et elle peut se serrer jusqu'à 96 px à côté de l'horloge */
+.carte {
+  flex: 0 1 120px;
+  width: 120px;
+  min-width: 96px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  overflow: visible;
+}
+
+/* Le trait garde 1 px quelle que soit la taille de la carte */
+.continent {
+  fill: none;
+  stroke: rgba(var(--ink), var(--a-tertiaire));
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.point {
+  fill: rgb(var(--accent));
+}
+
+.halo {
+  fill: rgba(var(--accent), 0.2);
+}

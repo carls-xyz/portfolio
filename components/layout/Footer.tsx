@@ -1,3 +1,4 @@
+import { TextLink } from '@/components/ui/Controls'
 import styles from './Footer.module.css'
 import Bonjour from './Bonjour'
 
@@ -16,14 +17,14 @@ export default function Footer() {
         <span className={styles.sep} aria-hidden="true">·</span>
         Mis à jour le {miseAJour}
         <span className={styles.sep} aria-hidden="true">·</span>
-        <a
+        <TextLink
+          muted
           href="https://github.com/carls-xyz/portfolio"
-          className={styles.lien}
           target="_blank"
           rel="noopener noreferrer"
         >
           Code source sur GitHub
-        </a>
+        </TextLink>
       </p>
       <Bonjour />
     </footer>

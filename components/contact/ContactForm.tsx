@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import BestioleJoie from '@/components/accueil/BestioleJoie'
 import { annoncer } from '@/components/layout/annonces'
+import { Banner, Button, Field, TextArea, TextInput } from '@/components/ui/Controls'
 import styles from './ContactForm.module.css'
 
 type Champ = 'name' | 'email' | 'message'
@@ -88,13 +89,6 @@ export default function ContactForm() {
     'aria-describedby': erreurs[id] ? `${id}-erreur` : undefined,
   })
 
-  const erreur = (id: Champ) =>
-    erreurs[id] && (
-      <p id={`${id}-erreur`} className={styles.fieldError}>
-        {erreurs[id]}
-      </p>
-    )
-
   return (
     <form
       ref={formRef}
@@ -107,66 +101,35 @@ export default function ContactForm() {
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className={styles.formGroup}>
-        <label htmlFor="name" className={styles.label}>
-          Nom
-        </label>
-        <input
-          type="text"
-          autoComplete="name"
-          maxLength={80}
-          className={styles.input}
-          {...champ('name')}
-        />
-        {erreur('name')}
-      </div>
+      <Field id="name" label="Nom" error={erreurs.name}>
+        <TextInput type="text" autoComplete="name" maxLength={80} {...champ('name')} />
+      </Field>
 
-      <div className={styles.formGroup}>
-        <label htmlFor="email" className={styles.label}>
-          Email
-        </label>
-        <input
+      <Field id="email" label="Email" error={erreurs.email}>
+        <TextInput
           type="email"
           placeholder="nom@domaine.fr"
           autoComplete="email"
           maxLength={254}
-          className={styles.input}
           {...champ('email')}
         />
-        {erreur('email')}
-      </div>
+      </Field>
 
-      <div className={styles.formGroup}>
-        <label htmlFor="message" className={styles.label}>
-          Message
-        </label>
-        <textarea
-          rows={6}
-          maxLength={5000}
-          className={styles.textarea}
-          {...champ('message')}
-        />
-        {erreur('message')}
-      </div>
+      <Field id="message" label="Message" error={erreurs.message}>
+        <TextArea rows={6} maxLength={5000} {...champ('message')} />
+      </Field>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className={styles.button}
-      >
-        {loading ? (
-          <div className={styles.spinner} aria-label="Envoi en cours"></div>
-        ) : (
-          'Envoyer'
-        )}
-      </button>
+      <Button type="submit" variant="primary" disabled={loading} className={styles.button}>
+        {loading && <span className={styles.spinner} aria-hidden="true" />}
+        {loading ? 'Envoi en cours' : 'Envoyer'}
+      </Button>
 
       <div role="status">
         {message && (
-          <div className={`${styles.message} ${styles[messageType]}`}>
+          <Banner variant={messageType}>
             {messageType === 'success' && <BestioleJoie />}
             {message}
-          </div>
+          </Banner>
         )}
       </div>
     </form>

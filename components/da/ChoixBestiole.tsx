@@ -3,6 +3,7 @@
 import Sprite from '@/components/accueil/BestioleSprite'
 import { BESTIOLES } from '@/components/accueil/bestioles'
 import { choisirBestiole, useBestiole } from '@/components/accueil/choixBestiole'
+import { Button, ToggleGroup } from '@/components/ui/Controls'
 import styles from './ChoixBestiole.module.css'
 
 /*
@@ -13,11 +14,11 @@ import styles from './ChoixBestiole.module.css'
 export default function ChoixBestiole() {
   const choisie = useBestiole()
   return (
-    <div className={styles.choix} role="group" aria-label="choisir sa bestiole">
+    <ToggleGroup className={styles.choix} aria-label="choisir sa bestiole">
       {BESTIOLES.map(b => (
-        <button
+        <Button
           key={b.id}
-          type="button"
+          iconOnly
           className={styles.tete}
           aria-pressed={choisie === b.id}
           aria-label={`choisir ${b.nom}`}
@@ -27,8 +28,8 @@ export default function ChoixBestiole() {
           <svg width={20} height={16} viewBox="0 -10 12 9" aria-hidden="true" shapeRendering="crispEdges">
             <Sprite forme={b.id} sansPattes />
           </svg>
-        </button>
+        </Button>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }

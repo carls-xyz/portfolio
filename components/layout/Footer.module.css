@@ -15,12 +15,3 @@
 .sep {
   opacity: 0.6;
 }
-
-.lien {
-  color: inherit;
-  text-decoration: none;
-}
-
-.lien:hover {
-  color: rgb(var(--ink));
-}

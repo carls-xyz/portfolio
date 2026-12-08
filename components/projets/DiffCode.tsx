@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Diff } from '@/data/diffs'
+import { Button, TextLink, ToggleGroup } from '@/components/ui/Controls'
 import styles from './DiffCode.module.css'
 
 /*
@@ -41,19 +42,17 @@ export default function DiffCode({ diff, titreSection }: { diff: Diff; titreSect
       <div ref={zone} className={styles.cadre} data-cote={cote}>
         <div className={styles.barre}>
           <span className={styles.fichier}>{diff.fichier}</span>
-          <div className={styles.bascule} role="group" aria-label="Version du code">
+          <ToggleGroup className={styles.bascule} aria-label="Version du code">
             {(['avant', 'apres'] as const).map(c => (
-              <button
+              <Button
                 key={c}
-                type="button"
-                className={styles.choix}
                 aria-pressed={cote === c}
                 onClick={() => setCote(c)}
               >
                 {c === 'avant' ? 'Avant' : 'Après'}
-              </button>
+              </Button>
             ))}
-          </div>
+          </ToggleGroup>
         </div>
 
         <pre className={styles.code}>
@@ -81,9 +80,9 @@ export default function DiffCode({ diff, titreSection }: { diff: Diff; titreSect
           <li key={n}>{n}</li>
         ))}
       </ul>
-      <a href={diff.source} target="_blank" rel="noopener noreferrer" className={styles.source}>
+      <TextLink href={diff.source} target="_blank" rel="noopener noreferrer">
         Voir le commit sur GitHub ↗
-      </a>
+      </TextLink>
     </section>
   )
 }

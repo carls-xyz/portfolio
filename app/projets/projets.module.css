@@ -79,7 +79,7 @@
 
   .ligne > :nth-child(1) { grid-area: pastille; }
   /* Le nom un cran au-dessus du résumé, pour le repérer d'un coup d'œil (Inter n'est chargée qu'en 400 et 500) */
-  .nom { grid-area: nom; font-size: 18px; line-height: 1.3; text-decoration: underline; }
+  .nom { grid-area: nom; font-size: 18px; line-height: 1.3; }
   .resume { grid-area: resume; white-space: normal; }
   .ligne > :nth-child(4) { grid-area: meta; text-align: left; }
   .ligne > :nth-child(5) { display: none; }

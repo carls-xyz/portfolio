@@ -1,6 +1,7 @@
 "use client"
 
 import type { MouseEvent } from 'react'
+import { Button } from '@/components/ui/Controls'
 import { appliquerTheme, transitionCercle, useThemeClair } from './themeEtat'
 import { annoncer } from './annonces'
 
@@ -9,7 +10,7 @@ import { annoncer } from './annonces'
  * spreads from the button in a growing circle; otherwise, or with reduced
  * motion, it simply switches.
  */
-/** className : remplace le style de pilule (entrée du menu « + ») ; avecIcone : lune ou soleil devant le libellé */
+/** avecIcone : lune ou soleil devant le libellé */
 export default function Theme({ className, avecIcone = false }: { className?: string; avecIcone?: boolean }) {
   const clair = useThemeClair()
 
@@ -26,10 +27,8 @@ export default function Theme({ className, avecIcone = false }: { className?: st
   }
 
   return (
-    <button
-      type="button"
-      className={className ?? 'pilule'}
-      data-nue={className ? undefined : ''}
+    <Button
+      className={className}
       onClick={basculer}
     >
       {avecIcone && (
@@ -45,6 +44,6 @@ export default function Theme({ className, avecIcone = false }: { className?: st
         </svg>
       )}
       {clair ? 'mode nuit' : 'mode jour'}
-    </button>
+    </Button>
   )
 }

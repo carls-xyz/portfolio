@@ -14,93 +14,8 @@
   white-space: nowrap;
 }
 
-.formGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.label {
-  font-size: 13px;
-  color: rgba(var(--ink), var(--a-secondaire));
-}
-
-.formGroup:focus-within .label {
-  color: rgb(var(--ink));
-}
-
-.input,
-.textarea {
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background: var(--chip);
-  color: rgb(var(--ink));
-  font: inherit;
-  font-size: 14px;
-  letter-spacing: var(--interlettrage);
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.input::placeholder,
-.textarea::placeholder {
-  color: rgba(var(--ink), var(--a-tertiaire));
-}
-
-.input:hover,
-.textarea:hover {
-  background: var(--chip-hover);
-}
-
-.input:focus-visible,
-.textarea:focus-visible {
-  outline: none;
-  background: var(--page);
-  border-color: rgba(var(--ink), 0.25);
-}
-
-.input[aria-invalid='true'],
-.textarea[aria-invalid='true'] {
-  border-color: rgb(214 60 90 / 0.7);
-}
-
-.textarea {
-  min-height: 132px;
-  resize: vertical;
-}
-
-.fieldError {
-  font-size: 13px;
-  color: rgb(200 50 80);
-}
-
-/* Envoyer : la pilule sombre */
 .button {
   align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border: 0;
-  border-radius: 14px;
-  background: rgb(var(--ink));
-  color: var(--page);
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: var(--interlettrage);
-  text-transform: lowercase;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-
-.button:hover:not(:disabled) {
-  background: rgba(var(--ink), 0.85);
-}
-
-.button:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 .spinner {
@@ -122,19 +37,4 @@
   .spinner {
     animation: none;
   }
-}
-
-.message {
-  padding: 11px 14px;
-  border-radius: 14px;
-  font-size: 13px;
-  background: var(--chip);
-}
-
-.message.success {
-  color: rgb(var(--ink));
-}
-
-.message.error {
-  color: rgb(200 50 80);
 }

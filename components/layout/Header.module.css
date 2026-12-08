@@ -26,20 +26,8 @@
 }
 
 .bouton {
-  display: grid;
-  place-items: center;
-  width: 40px;
+  --control-icon-width: 40px;
   height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--chip);
-  color: rgb(var(--ink));
-  cursor: pointer;
-  transition: background 0.15s, transform 0.15s ease;
-}
-
-.bouton:hover {
-  background: var(--chip-hover);
 }
 
 .plus {
@@ -55,11 +43,11 @@
   right: 0;
   top: calc(100% + 12px);
   width: 260px;
-  padding: 14px 8px;
-  border-radius: 24px;
+  padding: 6px;
+  border-radius: 12px;
   background: var(--surface-raised);
   border: 1px solid var(--line);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
 }
 
 /* Fermée : invisible et inerte ; ouverte, elle se déplie depuis le bouton */
@@ -95,30 +83,29 @@
 .carte[data-ouvert] li:nth-child(3) { transition-delay: 0.12s; }
 .carte[data-ouvert] li:nth-child(4) { transition-delay: 0.16s; }
 
-.bouton:active {
-  transform: scale(0.9);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .bouton:active {
+    transform: scale(0.9);
+  }
 
-.entree {
-  transition: background 0.15s ease, padding-left 0.2s ease;
-}
-
-.entree:hover {
-  padding-left: 18px;
+  .carte a.entree {
+    transition: background-color 150ms ease;
+  }
 }
 
 .carte ul {
   list-style: none;
 }
 
-.entree {
+.carte .entree {
   display: flex;
+  justify-content: flex-start;
   align-items: center;
   gap: 12px;
   width: 100%;
   padding: 10px 14px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 6px;
   background: transparent;
   font: inherit;
   font-size: 15px;
@@ -129,11 +116,8 @@
   cursor: pointer;
 }
 
-.entree:hover {
-  background: var(--chip);
-}
-
-.entree[aria-current='page'] {
+.carte .entree:hover:not(:disabled),
+.carte .entree[aria-current='page'] {
   background: var(--chip);
 }
 
@@ -147,8 +131,7 @@
   .carte,
   .carte[data-ouvert],
   .carte li,
-  .carte[data-ouvert] li,
-  .entree {
+  .carte[data-ouvert] li {
     transition: none;
   }
 

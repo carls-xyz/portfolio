@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import { Fira_Sans } from "next/font/google";
 import "@/app/globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -7,8 +7,8 @@ import { URL_SITE } from "@/lib/partage";
 import { SCRIPT_THEME } from "@/components/layout/scriptTheme";
 import { Analytics } from "@vercel/analytics/next";
 
-// Inter, la seule police du site (400 et 500), servie par Next sans requête à Google côté visiteur
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-inter", display: "swap" });
+// Fira Sans, la seule police du site (400 et 500), servie par Next sans requête à Google côté visiteur
+const firaSans = Fira_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-fira-sans", display: "swap" });
 
 export const metadata = {
   title: {
@@ -30,7 +30,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The theme script sets data-theme before React hydrates, hence the warning opt-out
-    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+    <html lang="fr" className={firaSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
       </head>

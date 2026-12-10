@@ -122,10 +122,10 @@ export const projets: Projet[] = [
     title: "SwiftColor",
     tagline: "Une boîte à outils couleur native pour macOS",
     description:
-      "Une app macOS en SwiftUI pour générer des palettes, prendre une couleur n'importe où à l'écran, vérifier les contrastes et exporter le résultat dans le format d'un projet. Tout tourne en local, sans compte ni réseau. Je l'ai conçue en reprenant les fonctions de Suisai et de Coolors, et développée avec l'aide de Claude Code.",
+      "Une app macOS en SwiftUI pour générer des palettes, prendre une couleur n'importe où à l'écran, vérifier les contrastes et exporter le résultat dans le format d'un projet. Tout tourne en local, sans compte ni réseau. Je l'ai conçue en reprenant les fonctions de Suisai et de Coolors.",
     annee: "2026",
     contexte: "Projet personnel",
-    stack: ["Swift", "SwiftUI", "AppKit", "Claude Code", "Swift Package Manager"],
+    stack: ["Swift", "SwiftUI", "AppKit", "Swift Package Manager"],
     points: [
       "Générateur de palettes à la barre d'espace, avec verrous, nuances, glisser-déposer et annuler / rétablir",
       "Calculs en OKLab et OKLCH : harmonies, dégradés, chroma réduite pour rester dans le gamut sRGB",

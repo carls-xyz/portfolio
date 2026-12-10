@@ -296,6 +296,32 @@ function Dessin({ slug }: { slug: string }) {
       )
     }
 
+    // The swatch fan opens around its rivet, like a colour deck
+    case 'swiftcolor':
+      return (
+        <>
+          {[
+            [-24, 0.35],
+            [0, 0.6],
+            [24, 0.9],
+          ].map(([a, o], i) => (
+            <rect
+              key={i}
+              className={styles.nuancier}
+              style={{ ['--a' as string]: `${a}deg`, ['--i' as string]: i }}
+              x={255}
+              y={72}
+              width={90}
+              height={210}
+              rx={12}
+              fill={BLUE}
+              fillOpacity={o}
+            />
+          ))}
+          <circle cx={300} cy={262} r={8} fill="var(--surface)" stroke={BLUE} strokeWidth={3} />
+        </>
+      )
+
     // Camera interference: the lines jump once, like a cut in the feed
     case 'emotions-project':
       return (

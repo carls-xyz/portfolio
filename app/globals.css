@@ -2,7 +2,7 @@
 
 /*
  * Nouvelle direction (décembre 2026, maquettes Figma « portfolio — nouvelle DA ») : une page blanche,
- * presque vide, tout en minuscules, une seule police (Inter 400 et 500) à l'interlettrage serré, des
+ * presque vide, tout en minuscules, une seule police (Fira Sans 400 et 500) à l'interlettrage serré, des
  * pilules gris très clair pour les actions, les infos rangées dans les coins de l'écran. Les orbes en
  * dégradé (components/da/Orbe.tsx) sont la touche de couleur, voulue par l'utilisateur.
  *
@@ -32,8 +32,8 @@
   --a-faible: 0.5;
   --a-moyen: 0.55;
   --a-lien: 1;
-  --font-display: var(--font-inter), Inter, -apple-system, system-ui, sans-serif;
-  --font-section: var(--font-inter), Inter, -apple-system, system-ui, sans-serif;
+  --font-display: var(--font-fira-sans), 'Fira Sans', -apple-system, system-ui, sans-serif;
+  --font-section: var(--font-fira-sans), 'Fira Sans', -apple-system, system-ui, sans-serif;
   --interlettrage: -0.04em;
 }
 

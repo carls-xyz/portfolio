@@ -68,10 +68,10 @@
   }
 }
 
-/* Only the start: the end falls back to each swatch's own angle */
-@keyframes eventail {
+/* Only the start: the colour ends at its full level */
+@keyframes remplit {
   from {
-    transform: rotate(0deg);
+    transform: scaleY(0);
   }
 }
 
@@ -79,11 +79,10 @@
   stroke-dasharray: 1;
 }
 
-/* SwiftColor: each swatch rests at its angle around the rivet (300, 262) */
-.nuancier {
-  transform-box: view-box;
-  transform-origin: 300px 262px;
-  transform: rotate(var(--a));
+/* SwiftColor: the colour fills the eyedropper from its tip */
+.liquide {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 
 .apparait {
@@ -127,9 +126,9 @@
     animation: parasite 360ms steps(3, end);
   }
 
-  :global(a:hover) .nuancier,
-  :global(a:focus-visible) .nuancier {
-    animation: eventail 600ms calc(var(--i, 0) * 40ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  :global(a:hover) .liquide,
+  :global(a:focus-visible) .liquide {
+    animation: remplit 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @supports (offset-path: path('M0 0')) {
@@ -174,8 +173,8 @@
     animation: parasite 360ms var(--retard) steps(3, end);
   }
 
-  .joue .nuancier {
-    animation: eventail 600ms calc(var(--retard) + var(--i, 0) * 40ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  .joue .liquide {
+    animation: remplit 700ms var(--retard) cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @supports (offset-path: path('M0 0')) {

@@ -296,30 +296,22 @@ function Dessin({ slug }: { slug: string }) {
       )
     }
 
-    // The swatch fan opens around its rivet, like a colour deck
+    // The app's eyedropper, drawn upright then tilted like its icon: the colour rises in the tube
     case 'swiftcolor':
       return (
-        <>
-          {[
-            [-24, 0.35],
-            [0, 0.6],
-            [24, 0.9],
-          ].map(([a, o], i) => (
-            <rect
-              key={i}
-              className={styles.nuancier}
-              style={{ ['--a' as string]: `${a}deg`, ['--i' as string]: i }}
-              x={255}
-              y={72}
-              width={90}
-              height={210}
-              rx={12}
-              fill={BLUE}
-              fillOpacity={o}
-            />
-          ))}
-          <circle cx={300} cy={262} r={8} fill="var(--surface)" stroke={BLUE} strokeWidth={3} />
-        </>
+        <g transform="translate(300 172) rotate(45) scale(1.15)">
+          <path
+            d="M-16 -30 H16 V70 L4 120 H-4 L-16 70 Z"
+            fill="var(--surface)"
+            stroke={BLUE}
+            strokeOpacity={0.7}
+            strokeWidth={4}
+            strokeLinejoin="round"
+          />
+          <path className={styles.liquide} d="M-10 22 H10 V70 L1 111 H-1 L-10 70 Z" fill={BLUE} />
+          <rect x={-26} y={-134} width={52} height={100} rx={26} fill={BLUE} fillOpacity={0.35} />
+          <rect x={-40} y={-50} width={80} height={24} rx={8} fill={BLUE} fillOpacity={0.6} />
+        </g>
       )
 
     // Camera interference: the lines jump once, like a cut in the feed

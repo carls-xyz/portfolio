@@ -10,37 +10,57 @@
   width: var(--taille);
   height: var(--taille);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 32%),
-    radial-gradient(circle at 35% 35%, rgb(0 0 0 / 0) 55%, rgb(30 5 45 / 0.36) 100%),
-    radial-gradient(circle closest-side, var(--o1) 0%, var(--o2) 34%, var(--o3) 68%, var(--o4) 100%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(circle at 65% 70%, var(--o4), var(--o2) 53%, var(--o1));
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
 }
 
-/* Ombre portée, sous la sphère */
-.orbe::after {
+/* Le ruban tourne sous une surface de verre dont le reflet reste fixe. */
+.orbe::before, .orbe::after {
   content: '';
   position: absolute;
-  left: 16%;
-  right: 16%;
-  bottom: -14%;
-  height: 14%;
-  border-radius: 50%;
-  background: rgb(0 0 0 / 0.18);
-  filter: blur(calc(var(--taille) / 11));
-  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
 }
 
-/* Petite pastille (liste des projets) : pas d'ombre portée, le liseré suffit */
-.orbe[data-petite]::after {
-  display: none;
+.orbe::before {
+  background:
+    radial-gradient(ellipse 75% 47% at 20% 27%, transparent 64%, var(--o4) 76%, transparent 84%),
+    radial-gradient(ellipse 67% 46% at 80% 75%, transparent 54%, rgb(255 255 255 / 0.62) 72%, transparent 78%),
+    conic-gradient(from 25deg at 48% 54%, var(--o1), var(--o3), var(--o4), var(--o1) 49%, var(--o2), var(--o4), var(--o1));
+  transform: rotate(-32deg);
 }
 
-.orbe[data-teinte='personnel'] {
-  --o1: rgb(60, 93, 240);
-  --o2: rgb(79, 124, 240);
-  --o3: rgb(95, 176, 242);
-  --o4: rgb(127, 224, 240);
+.orbe::after {
+  background:
+    radial-gradient(ellipse 22% 12% at 35% 18%, white, transparent),
+    radial-gradient(circle at 72% 83%, rgb(255 255 255 / .8), transparent 16%),
+    radial-gradient(circle at 44% 38%, transparent 46%, rgb(15 5 60 / .28) 67%, transparent 75%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .48),
+    inset 0 0 calc(var(--taille) * .17) rgb(255 255 255 / .65);
+}
+
+.orbe[data-petite] { box-shadow: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbe::before { transition: transform 750ms cubic-bezier(.2,.8,.2,1); }
+  .orbe { transition: scale 260ms ease, box-shadow 260ms ease; }
+
+  :is(a, button, article):focus-within .orbe::before {
+    transform: rotate(115deg);
+  }
+
+  @media (hover: hover) {
+    :is(a, button, article):hover .orbe::before,
+    .orbe:hover::before { transform: rotate(115deg); }
+
+    :is(a, button, article):hover .orbe,
+    .orbe:hover {
+      scale: 1.12;
+      box-shadow: 0 0 calc(var(--taille) * .48) color-mix(in srgb, var(--o2) 40%, transparent);
+    }
+  }
 }
 
 .orbe[data-teinte='cours'] {

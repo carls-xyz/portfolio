@@ -84,3 +84,24 @@
   .ligne > :nth-child(4) { grid-area: meta; text-align: left; }
   .ligne > :nth-child(5) { display: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume { transition: color 180ms ease; }
+  .nom { transition: translate 220ms ease-out; }
+
+  @media (hover: hover) and (min-width: 701px) {
+    .ligne:hover .nom { translate: 4px 0; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .ligne:not(:focus-within) {
+      animation: entree ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes entree {
+  from { opacity: 0.55; translate: 0 8px; }
+}

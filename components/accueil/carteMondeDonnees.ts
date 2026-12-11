@@ -29,7 +29,7 @@ function tracer(points: readonly Position[]): string {
 
 export const PARIS = projeter(2.35, 48.86)
 
-const CONTOURS: Record<string, readonly Position[]> = {
+export const CONTOURS: Record<string, readonly Position[]> = {
   'amérique du nord': [
     [-168, 66], [-156, 71], [-140, 70], [-125, 70], [-110, 68], [-95, 69], [-85, 70], [-82, 63],
     [-93, 58], [-83, 52], [-79, 54], [-77, 62], [-65, 60], [-56, 52], [-66, 45], [-70, 42],

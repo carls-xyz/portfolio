@@ -21,6 +21,7 @@ const nombre = (j: Jour) => (j.n === 0 ? 'aucune contribution' : j.n === 1 ? '1 
 const dateLongue = (j: Jour) => jourFr(j.date, { weekday: 'long', day: 'numeric', month: 'long' })
 
 export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
+  const actifs = jours.filter(j => j.n > 0).length
   const zone = useRef<HTMLDivElement>(null)
   const defile = useRef<HTMLDivElement>(null)
   const glisse = useRef<{ x: number; depart: number; bouge: boolean } | null>(null)
@@ -38,7 +39,7 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
   const colonnes = Math.ceil((jours.length + decalage) / 7)
   const mois = jours
     .map((j, i) => ({ j, colonne: Math.floor((i + decalage) / 7) }))
-    .filter(({ j, colonne }) => j.date.endsWith('-01') && colonne <= colonnes - 3)
+    .filter(({ j, colonne }) => j.date.endsWith('-01') && colonne <= colonnes - 2)
     .map(({ j, colonne }) => ({ colonne, nom: jourFr(j.date, { month: 'short' }).replace('.', '') }))
 
   // Ouvre sur les semaines les plus récentes
@@ -46,8 +47,18 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
     const d = defile.current
     if (d) d.scrollLeft = d.scrollWidth
     mesurer()
-    window.addEventListener('resize', mesurer)
-    return () => window.removeEventListener('resize', mesurer)
+    if (!d) return
+    // Conserver les semaines récentes au passage bureau → mobile,
+    // sans ramener à droite un visiteur qui explore l'historique.
+    let limite = d.scrollWidth - d.clientWidth
+    const observer = new ResizeObserver(() => {
+      const nouvelleLimite = d.scrollWidth - d.clientWidth
+      if (d.scrollLeft >= limite - 1) d.scrollLeft = nouvelleLimite
+      limite = nouvelleLimite
+      mesurer()
+    })
+    observer.observe(d)
+    return () => observer.disconnect()
   }, [])
 
   const montrer = (cible: EventTarget | null) => {
@@ -101,6 +112,8 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
         onPointerMove={deplace}
         onPointerUp={relache}
         onPointerCancel={relache}
+        onLostPointerCapture={relache}
+        onKeyDown={e => { if (e.key === 'Escape') setBulle(null) }}
         // Toucher un jour (sans glisser) l'affiche
         onClick={e => montrer(e.target)}
         onScroll={() => {
@@ -133,6 +146,14 @@ export default function CalendrierGitHub({ jours }: { jours: Jour[] }) {
             ))}
           </ol>
         </div>
+      </div>
+      <div className={styles.legende}>
+        <span>{actifs} {actifs === 1 ? 'jour actif' : 'jours actifs'}</span>
+        <span className={styles.echelle} aria-hidden="true">
+          moins
+          {[0, 1, 2, 3, 4].map(n => <i key={n} data-niveau={n} />)}
+          plus
+        </span>
       </div>
       {bulle && (
         <div

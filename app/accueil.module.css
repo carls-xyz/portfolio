@@ -79,11 +79,15 @@
 }
 
 /* La feuille des widgets : dans le flux normal, elle passe par-dessus le premier écran */
-.feuille {
+.ancre {
   position: relative;
   z-index: 5;
   /* Elle dépasse juste assez pour montrer sa poignée et son titre : on devine qu'il y a une suite */
   margin-top: -64px;
+}
+
+.feuille {
+  position: relative;
   min-height: 100vh;
   background: var(--page);
   border-radius: 28px 28px 0 0;
@@ -116,6 +120,10 @@
   display: flex;
   align-items: baseline;
   gap: 8px;
+}
+
+.entete .titre {
+  scroll-margin-top: 96px;
 }
 
 .titre {
@@ -214,23 +222,63 @@
  * L'effet : pendant que la feuille monte, le premier écran recule un peu et pâlit. Lié au défilement
  * natif, coupé si le visiteur a demandé moins d'animations (la feuille monte quand même).
  */
+/* Les points d'arrêt restent indépendants des éléments animés et collants.
+ * La seconde zone dépasse l'écran, donc le calendrier reste libre de défiler. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  :global(html):has(.ancre) {
+    scroll-snap-type: y mandatory;
+  }
+
+  .depart, .ancre::before {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .depart {
+    height: 1px;
+    margin-bottom: -1px;
+  }
+
+  /* Un point court arrête le geste même quand la feuille dépasse le viewport. */
+  .ancre::before {
+    content: '';
+    position: absolute;
+    inset: -72px 0 auto;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .ancre {
+    scroll-snap-align: start;
+    scroll-margin-top: 72px;
+  }
+
+  :global(body):has(.ancre) > :global(footer) {
+    scroll-snap-align: end;
+  }
+}
+
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .ecran {
-      animation: recule linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90vh;
-    }
+    /* Un geste d'un écran arrive juste sous le menu. Au repos, remonter
+     * la feuille de 72 + 64 px pour garder la poignée visible. */
+    @media (min-height: 540px) {
+      .ancre { margin-top: 72px; }
 
-    .feuille {
-      transform-origin: 50% 0;
-      animation: monte linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 70vh;
+      .ecran, .feuille {
+        animation: recule linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+
+      .feuille {
+        transform-origin: 50% 0;
+        animation-name: monte;
+      }
     }
 
     .carte {
-      animation: apparait linear both;
+      animation: apparait ease-out backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
@@ -243,26 +291,40 @@
   }
 }
 
-/* Plus marqué : le premier écran s'enfonce, remonte un peu et s'efface presque sous la feuille */
+/* Au défilement : le premier écran s'enfonce, remonte un peu et s'efface presque sous la feuille */
 @keyframes recule {
-  to {
-    transform: translateY(-6vh) scale(0.84);
-    opacity: 0.12;
-    filter: saturate(0.4);
+  24% {
+    transform: translateY(-1svh) scale(.97);
+    opacity: .94;
+  }
+  70%, to {
+    transform: translateY(-7svh) scale(.84);
+    opacity: .14;
   }
 }
 
 @keyframes monte {
   from {
-    transform: scale(0.94);
+    transform: translateY(-136px) scale(.94);
     border-radius: 48px 48px 0 0;
+  }
+  /* Le premier quart du geste ne déplace la feuille que de 3svh. */
+  26% {
+    transform: translateY(calc(23svh - 136px)) scale(.93);
+    animation-timing-function: cubic-bezier(.36, 0, .24, 1);
+  }
+  74% {
+    transform: translateY(calc(-8svh - 20px)) scale(.995);
+  }
+  to {
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes apparait {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    translate: 0 18px;
   }
 }
 
@@ -282,9 +344,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .feuille {
-    margin-top: -64px;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
@@ -292,4 +351,23 @@
     transform: translateY(-3px);
     background: var(--chip-hover);
   }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .poignee {
+      animation: etire linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 45vh;
+    }
+
+    .carte:focus-within {
+      animation: none;
+    }
+  }
+}
+
+@keyframes etire {
+  55% { transform: scaleX(1.6); }
+  to { transform: scaleX(1); opacity: 0.45; }
 }

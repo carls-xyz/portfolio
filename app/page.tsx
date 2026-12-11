@@ -31,6 +31,7 @@ export default async function Home() {
 
   return (
     <>
+      <div className={styles.depart} aria-hidden="true" />
       <section className={styles.ecran}>
         <div className={styles.centre}>
           <BestioleBalade />
@@ -57,72 +58,74 @@ export default async function Home() {
         <p className={styles.indice} aria-hidden="true">fais défiler ↓</p>
       </section>
 
-      <section className={styles.feuille} aria-labelledby="tableau">
-        <span className={styles.poignee} aria-hidden="true" />
-        <div className={styles.interieur}>
-          <div className={styles.entete}>
-            <h2 id="tableau" className={styles.titre}>tableau de bord</h2>
-            <span className="secondaire">en direct</span>
-          </div>
+      <section className={styles.ancre} aria-labelledby="tableau">
+        <div className={styles.feuille}>
+          <span className={styles.poignee} aria-hidden="true" />
+          <div className={styles.interieur}>
+            <div className={styles.entete}>
+              <h2 id="tableau" className={styles.titre}>tableau de bord</h2>
+              <span className="secondaire">en direct</span>
+            </div>
 
-          <div className={styles.grille}>
-            <article className={styles.carte}>
-              <p className={`secondaire ${styles.petit}`}>paris · <Horloge format="moment" /> · utc+1</p>
-              <div className={styles.heureEtCarte}>
-                <p className={styles.grand}><Horloge format="complet" /></p>
-                <CarteMonde />
-              </div>
-              {meteo && (
-                <>
-                  <p className={styles.ligne}>
-                    <span className={styles.temp}>{meteo.temperature}°</span>
-                    <span className="secondaire">{libelleCiel(meteo.ciel)} · ressenti {meteo.ressenti}°</span>
-                  </p>
-                  <ol className={styles.heures} aria-label="prochaines heures">
-                    {meteo.heures.map(h => (
-                      <li key={h.heure}>
-                        <span className="secondaire">{Number(h.heure)} h</span>
-                        {h.temperature}°
-                      </li>
-                    ))}
-                  </ol>
-                  <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer" className={`secondaire ${styles.petit} ${styles.source}`}>données open-meteo</a>
-                </>
-              )}
-            </article>
-
-            {activite && (
+            <div className={styles.grille}>
               <article className={styles.carte}>
-                <p className={`secondaire ${styles.petit}`}>github</p>
-                <p className={styles.titre}>
-                  {activite.total} contributions {activite.depuis ? `depuis ${mois(activite.depuis)}` : 'en un an'}
-                </p>
-                <CalendrierGitHub jours={activite.jours} />
-                <p className={styles.ligne}>
-                  {activite.derniere && (
-                    <span className={`secondaire ${styles.petit}`}>
-                      dernière activité : {activite.derniere.depot}, le {jourCourt(activite.derniere.date)}
-                    </span>
-                  )}
-                  <a href={`https://github.com/${UTILISATEUR_GITHUB}`} target="_blank" rel="noopener noreferrer" className={styles.petit} data-fleche="">profil <span aria-hidden="true">↗</span></a>
-                </p>
-              </article>
-            )}
-
-            <article className={`${styles.carte} ${styles.large}`}>
-              <p className={`secondaire ${styles.petit}`}>dernier projet</p>
-              <div className={styles.projet}>
-                <Orbe teinte={TEINTE[CLE_DOSSIER[dernier.contexte] as keyof typeof TEINTE]} taille={40} />
-                <div>
-                  <p className={styles.titre}>{dernier.title}</p>
-                  <p className="secondaire">{dernier.tagline}</p>
+                <p className={`secondaire ${styles.petit}`}>paris · <Horloge format="moment" /> · utc+1</p>
+                <div className={styles.heureEtCarte}>
+                  <p className={styles.grand}><Horloge format="complet" /></p>
+                  <CarteMonde />
                 </div>
-              </div>
-              <Link href={`/projets/${dernier.slug}`} className={styles.petit} data-fleche="">voir le projet <span aria-hidden="true">→</span></Link>
-            </article>
-          </div>
+                {meteo && (
+                  <>
+                    <p className={styles.ligne}>
+                      <span className={styles.temp}>{meteo.temperature}°</span>
+                      <span className="secondaire">{libelleCiel(meteo.ciel)} · ressenti {meteo.ressenti}°</span>
+                    </p>
+                    <ol className={styles.heures} aria-label="prochaines heures">
+                      {meteo.heures.map(h => (
+                        <li key={h.heure}>
+                          <span className="secondaire">{Number(h.heure)} h</span>
+                          {h.temperature}°
+                        </li>
+                      ))}
+                    </ol>
+                    <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer" className={`secondaire ${styles.petit} ${styles.source}`}>données open-meteo</a>
+                  </>
+                )}
+              </article>
 
-          <Link href="/projets" className="pilule" style={{ alignSelf: 'center', marginTop: 24 }}>tous les projets</Link>
+              {activite && (
+                <article className={styles.carte}>
+                  <p className={`secondaire ${styles.petit}`}>github</p>
+                  <p className={styles.titre}>
+                    {activite.total} contributions {activite.depuis ? `depuis ${mois(activite.depuis)}` : 'en un an'}
+                  </p>
+                  <CalendrierGitHub jours={activite.jours} />
+                  <p className={styles.ligne}>
+                    {activite.derniere && (
+                      <span className={`secondaire ${styles.petit}`}>
+                        dernière activité : {activite.derniere.depot}, le {jourCourt(activite.derniere.date)}
+                      </span>
+                    )}
+                    <a href={`https://github.com/${UTILISATEUR_GITHUB}`} target="_blank" rel="noopener noreferrer" className={styles.petit} data-fleche="">profil <span aria-hidden="true">↗</span></a>
+                  </p>
+                </article>
+              )}
+
+              <article className={`${styles.carte} ${styles.large}`}>
+                <p className={`secondaire ${styles.petit}`}>dernier projet</p>
+                <div className={styles.projet}>
+                  <Orbe teinte={dernier.slug === "clark" ? "clark" : TEINTE[CLE_DOSSIER[dernier.contexte] as keyof typeof TEINTE]} taille={40} />
+                  <div>
+                    <p className={styles.titre}>{dernier.title}</p>
+                    <p className="secondaire">{dernier.tagline}</p>
+                  </div>
+                </div>
+                <Link href={`/projets/${dernier.slug}`} className={styles.petit} data-fleche="">voir le projet <span aria-hidden="true">→</span></Link>
+              </article>
+            </div>
+
+            <Link href="/projets" className="pilule" style={{ alignSelf: 'center', marginTop: 24 }}>tous les projets</Link>
+          </div>
         </div>
       </section>
     </>

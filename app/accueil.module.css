@@ -10,10 +10,6 @@
   transform-origin: 50% 0;
 }
 
-/*
- * L'échelle du hero suit la largeur : sur téléphone les tailles d'avant (16 px, bestiole de 48 px),
- * sur grand écran un vrai titre (64 px à 1440 px) et une bestiole deux fois plus grande, sans palier brutal.
- */
 .centre {
   --bestiole: clamp(48px, 6.7vw, 96px);
   display: flex;
@@ -25,17 +21,18 @@
 }
 
 .nom {
-  font-size: clamp(16px, 4.45vw, 64px);
+  font-size: clamp(17px, 3.35vw, 48px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.045em;
 }
 
 .phrase {
-  max-width: clamp(360px, 33vw, 480px);
-  font-size: clamp(14px, 1.25vw, 18px);
+  max-width: clamp(360px, 39vw, 540px);
+  font-size: clamp(15px, 1.4vw, 20px);
   line-height: 1.5;
-  color: rgba(var(--ink), var(--a-secondaire));
+  color: rgba(var(--ink), 0.78);
+  text-wrap: balance;
 }
 
 .actions {
